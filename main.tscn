@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bpmrvciu2q13f"]
+
+[ext_resource type="Script" uid="uid://bl4rrxrfbc8jx" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://byeaary6s8t7r" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://ea3168yf8c65" path="res://character_malePerson_idle.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://b8nbbsboj6gx8" path="res://money.gd" id="4_1bvp3"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1bvp3"]
+load_path = "res://.godot/imported/background_blue.png-3325b4f04eecdd013a31b5b01f056689.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h03t6"]
+size = Vector2(132.5, 185.5)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_opw8w"]
+normal = Vector2(-0.014533348, -0.9998944)
+distance = -70.99999
+
+[node name="Node" type="Node" unique_id=525450682]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=341991387]
+texture_filter = 1
+position = Vector2(576.06714, 323.63303)
+scale = Vector2(17.997904, 10.113531)
+texture = SubResource("CompressedTexture2D_1bvp3")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1742661720]
+texture_filter = 1
+position = Vector2(154, -14)
+script = ExtResource("1_0xm2m")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1953837334]
+position = Vector2(336.75, 534.25)
+shape = SubResource("RectangleShape2D_h03t6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=118482396]
+position = Vector2(337, 498)
+scale = Vector2(2, 2)
+texture = ExtResource("1_ig7tw")
+
+[node name="Timer" type="Timer" parent="." unique_id=1334073447]
+wait_time = 0.5
+autostart = true
+
+[node name="Score" type="Label" parent="." unique_id=1614158164]
+texture_filter = 1
+offset_left = 983.0
+offset_top = 37.0
+offset_right = 1119.0
+offset_bottom = 83.0
+theme_override_font_sizes/font_size = 33
+text = "Money: 0"
+script = ExtResource("4_1bvp3")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=2093769350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=830924809]
+position = Vector2(71, 70)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_opw8w")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=260218210]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=280170426]
+position = Vector2(1081, 142)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_opw8w")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

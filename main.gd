@@ -5,9 +5,31 @@ var taiyaki_scene = preload("res://taiyaki.tscn")
 var last_spawn_x: float = 576.0
 var rush_timer: float = 10.0
 
-func _process(delta: float) -> void:
-	rush_timer -= delta
+var time_left: float = 5.0
+var max_time: float = 5.0
+var game_active: bool = false
 
+func start_game() -> void:
+	game_active = true
+	$Timer.start()
+
+func _process(delta: float) -> void:
+	if not game_active:
+		return
+	rush_timer -= delta
+	time_left -= delta
+	
+	if max_time > 5.0 and time_left <= 5.0:
+		max_time = 5.0
+	$ClockLabel.text = "%.1fs" % max(0.0, time_left)
+	
+	if time_left <= 0.0:
+		game_active = false
+		$Timer.stop()
+		$Player.game_over = true
+		$GameOverLabel.visible = true
+		print("TIME UP!")
+	
 func _on_timer_timeout() -> void:
 	var taiyaki = taiyaki_scene.instantiate()
 	var spawn_x: float
@@ -35,3 +57,9 @@ func update_score(points: int = 1) -> void:
 	score += points
 	$Score.text = "Money: " + str(score)
 	$Timer.wait_time = max(0.65, 1.4 - (score * 0.015))
+	
+	if points >= 3:
+		max_time = 8.0
+		time_left = min(max_time, time_left + 4.0)
+	else:
+		time_left = min(max_time, time_left + 2.5)

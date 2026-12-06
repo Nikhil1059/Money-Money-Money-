@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bl4rrxrfbc8jx" path="res://player.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://byeaary6s8t7r" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c4817irta503w" path="res://character_malePerson_idle.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://csec1pcc1df14" path="res://Slide&Sprint/character_malePerson_fallDown.png" id="3_074og"]
+[ext_resource type="Texture2D" uid="uid://dmtja675vs2la" path="res://Slide&Sprint/character_malePerson_behindBack.png" id="3_82xsv"]
+[ext_resource type="Texture2D" uid="uid://btgt76nqtmvww" path="res://Slide&Sprint/character_malePerson_duck.png" id="3_cegan"]
 [ext_resource type="Script" uid="uid://b8nbbsboj6gx8" path="res://money.gd" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://ch61h6vaugkv7" path="res://walk/character_malePerson_walk0.png" id="4_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dgnjv8syb2rvh" path="res://Slide&Sprint/character_malePerson_run0.png" id="4_yaehf"]
@@ -26,6 +29,30 @@ size = Vector2(67, 94)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_opw8w"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_82xsv")
+}],
+"loop": 1,
+"name": &"Confused",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cegan")
+}],
+"loop": 1,
+"name": &"Duck",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_074og")
+}],
+"loop": 1,
+"name": &"Fall",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_ig7tw")
@@ -101,6 +128,12 @@ distance = -70.99999
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_opw8w"]
 size = Vector2(1152, 27)
 
+[sub_resource type="LabelSettings" id="LabelSettings_opw8w"]
+font_size = 34
+
+[sub_resource type="LabelSettings" id="LabelSettings_uo1m6"]
+font_size = 64
+
 [node name="Node" type="Node" unique_id=525450682]
 script = ExtResource("1_h2yge")
 
@@ -112,7 +145,7 @@ texture = SubResource("CompressedTexture2D_1bvp3")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1742661720]
 texture_filter = 1
-position = Vector2(246, -86)
+position = Vector2(239, -566)
 script = ExtResource("1_0xm2m")
 metadata/_edit_group_ = true
 
@@ -124,11 +157,10 @@ shape = SubResource("RectangleShape2D_h03t6")
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_opw8w")
-animation = &"Idle"
+animation = &"Confused"
 
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
-autostart = true
 
 [node name="Score" type="Label" parent="." unique_id=1614158164]
 texture_filter = 1
@@ -166,5 +198,22 @@ offset_top = 621.0
 offset_right = 1154.0
 offset_bottom = 649.0
 color = Color(0.0627451, 0.7019608, 0, 1)
+
+[node name="ClockLabel" type="Label" parent="." unique_id=510322922]
+offset_left = 28.0
+offset_top = 38.0
+offset_right = 89.0
+offset_bottom = 83.0
+text = "5.0s"
+label_settings = SubResource("LabelSettings_opw8w")
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1495988777]
+visible = false
+offset_left = 399.0
+offset_top = 273.0
+offset_right = 739.0
+offset_bottom = 361.0
+text = "TIME'S UP!!"
+label_settings = SubResource("LabelSettings_uo1m6")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

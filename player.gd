@@ -18,12 +18,32 @@ var last_facing: float = 1.0
 var is_running: bool = false
 var run_timer: float = 0.0
 var run_cooldown_timer: float = 0.0
+var is_intro: bool = true
+var game_over: bool = false
+var is_landing: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
 	if  not is_on_floor():
 		velocity.y += GRAVITY * delta
+	if is_intro:
+		if is_on_floor():
+			anim.play("Duck")
+			velocity.x = 0
+			move_and_slide()
+			if not is_landing:
+				is_landing = true
+				await get_tree().create_timer(0.18).timeout
+				is_intro = false
+				get_parent().start_game()
+		else:
+			anim.play("Fall")	
+			move_and_slide()
+		return
+	if game_over:
+		anim.play("Confused")
+		return
 	if cooldown_timer > 0.0:
 			cooldown_timer -= delta
 	if turn_timer > 0.0:

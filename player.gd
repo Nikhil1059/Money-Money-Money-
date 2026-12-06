@@ -1,23 +1,86 @@
 extends CharacterBody2D
 
-const SPEED = 400.0
-const GRAVITY  = 980.0
+const WALK_SPEED = 360.0
+const RUN_SPEED = 640.0
+const SLIDE_SPEED = 900.0
+const SLIDE_DURATION = 0.28
+const SLIDE_COOLDOWN = 0.65
+const GRAVITY  = 1200.0
+const RUN_DURATION = 0.35
+const RUN_COOLDOWN = 0.8
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2d
+var is_sliding: bool = false
+var slide_timer: float = 0.0
+var cooldown_timer: float = 0.0
+var turn_timer: float = 0.0
+var slide_direction: float = 1.0
+var last_facing: float = 1.0
+var is_running: bool = false
+var run_timer: float = 0.0
+var run_cooldown_timer: float = 0.0
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
-	
 	if  not is_on_floor():
 		velocity.y += GRAVITY * delta
+	if cooldown_timer > 0.0:
+			cooldown_timer -= delta
+	if turn_timer > 0.0:
+			turn_timer -= delta
+	if run_cooldown_timer > 0.0:
+		run_cooldown_timer -= delta
+	if is_running:
+		run_timer -= delta
+		if run_timer <= 0.0:
+			is_running = false
+			
 	var direction := Input.get_axis("ui_left", "ui_right")
+	if Input.is_action_just_pressed("Sprint") and not is_running and not is_sliding and run_cooldown_timer <= 0.0:
+		is_running = true
+		run_timer = RUN_DURATION
+		run_cooldown_timer = RUN_COOLDOWN
 	
-	if direction:
-		velocity.x = direction * SPEED
-		anim.flip_h = direction < 0
-		anim.play("Walk")
+	#Slide
+	if Input.is_action_just_pressed("Slide") and is_on_floor() and not is_sliding and cooldown_timer <= 0.0:
+		is_sliding = true
+		slide_timer = SLIDE_DURATION
+		cooldown_timer = SLIDE_COOLDOWN
+		slide_direction = direction if direction != 0 else last_facing
+		last_facing = slide_direction
+		anim.flip_h = slide_direction < 0
+		
+	if is_sliding:
+		slide_timer -= delta
+		var progress = 1.0 - (slide_timer / SLIDE_DURATION)
+		velocity.x = lerp(SLIDE_SPEED, WALK_SPEED * 0.5, progress) * slide_direction
+		anim.play("Slide")
+		
+		if slide_timer <= 0.0:
+			is_sliding = false
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		anim.play("Idle")
+		var target_speed = WALK_SPEED
+		if is_running:
+			var run_progress = .0 - (run_timer / RUN_DURATION)
+			target_speed = lerp(RUN_SPEED, WALK_SPEED, run_progress)
+			
+		if direction != 0:
+			if sign(direction) != sign(last_facing):
+					turn_timer = 0.08
+					last_facing = direction
+
+			velocity.x = direction * target_speed
+			anim.flip_h = direction < 0
+		
+			if turn_timer > 0.0 and anim.sprite_frames.has_animation("Turn"):
+				anim.play("Turn")
+			elif is_running:
+				anim.play("Run")
+			else:
+				anim.play("Walk")
+		else:
+			velocity.x = move_toward(velocity.x, 0, target_speed)
+			anim.play("Idle")
 		
 	move_and_slide()
 	  

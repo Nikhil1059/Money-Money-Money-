@@ -5,10 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://c4817irta503w" path="res://character_malePerson_idle.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://b8nbbsboj6gx8" path="res://money.gd" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://ch61h6vaugkv7" path="res://walk/character_malePerson_walk0.png" id="4_dg77c"]
+[ext_resource type="Texture2D" uid="uid://dgnjv8syb2rvh" path="res://Slide&Sprint/character_malePerson_run0.png" id="4_yaehf"]
+[ext_resource type="Texture2D" uid="uid://lwlgjw5yss0y" path="res://Slide&Sprint/character_malePerson_run1.png" id="5_074og"]
 [ext_resource type="Texture2D" uid="uid://d35ci7b8hdbc5" path="res://walk/character_malePerson_walk1.png" id="5_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://bu43aorcqkdv8" path="res://Slide&Sprint/character_malePerson_run2.png" id="6_cegan"]
 [ext_resource type="Texture2D" uid="uid://c5vdutycrsj55" path="res://walk/character_malePerson_walk2.png" id="6_w48qg"]
+[ext_resource type="Texture2D" uid="uid://dcg7v6vgnidyv" path="res://Slide&Sprint/character_malePerson_slide.png" id="7_82xsv"]
 [ext_resource type="Texture2D" uid="uid://ybhydqyklce6" path="res://walk/character_malePerson_walk3.png" id="7_vivmo"]
 [ext_resource type="Texture2D" uid="uid://cmuek1onyts6x" path="res://walk/character_malePerson_walk4.png" id="8_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://w1aaag3b7u6m" path="res://Slide&Sprint/character_malePerson_side.png" id="8_getpj"]
 [ext_resource type="Texture2D" uid="uid://bf41sh3whatwr" path="res://walk/character_malePerson_walk5.png" id="9_yaehf"]
 [ext_resource type="Texture2D" uid="uid://cdckrf6ir0lnj" path="res://walk/character_malePerson_walk6.png" id="10_074og"]
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
@@ -27,6 +32,36 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yaehf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_074og")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cegan")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_82xsv")
+}],
+"loop": 1,
+"name": &"Slide",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_getpj")
+}],
+"loop": 1,
+"name": &"Turn",
 "speed": 5.0
 }, {
 "frames": [{
@@ -85,7 +120,7 @@ metadata/_edit_group_ = true
 position = Vector2(337.5, 515)
 shape = SubResource("RectangleShape2D_h03t6")
 
-[node name="AnimatedSprite2d" type="AnimatedSprite2D" parent="Player" unique_id=1919761868]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1919761868]
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_opw8w")

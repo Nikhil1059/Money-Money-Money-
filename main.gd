@@ -5,9 +5,14 @@ var taiyaki_scene = preload("res://taiyaki.tscn")
 var last_spawn_x: float = 576.0
 var rush_timer: float = 10.0
 
-var time_left: float = 5.0
-var max_time: float = 5.0
+var time_left: float = 7.0
+var max_time: float = 7.0
 var game_active: bool = false
+
+func _ready() -> void:
+	$WalletIcon.pivot_offset = $WalletIcon.size / 2.0
+	$ClockBar.self_modulate = Color(0.2, 0.85, 0.35)
+	$StartScreen/VBoxContainer/StartButton.pressed.connect(_on_start_button_pressed)
 
 func start_game() -> void:
 	game_active = true
@@ -20,11 +25,18 @@ func _process(delta: float) -> void:
 	rush_timer -= delta
 	time_left -= delta
 	
-	if max_time > 5.0 and time_left <= 5.0:
-		max_time = 5.0
+	if max_time > 7.0 and time_left <= 7.0:
+		max_time = 7.0
 	$ClockLabel.text = "%.1fs" % max(0.0, time_left)
 	$ClockBar.max_value = max_time
 	$ClockBar.value = max(0.0, time_left)
+	
+	if time_left <= 1.8:
+		$ClockBar.self_modulate = Color(0.95, 0.2, 0.2)
+	elif time_left <= 3.2:
+		$ClockBar.self_modulate = Color(1.0, 0.8, 0.15)
+	else:
+		$ClockBar.self_modulate = Color(0.2, 0.85, 0.35)
 	
 	if time_left <= 0.0:
 		game_active = false
@@ -48,7 +60,7 @@ func _on_timer_timeout() -> void:
 		var direction_sign = 1.0 if randf() > 0.5 else -1.0
 		var min_dist = min(450.0, 220.0 + (score * 8.0))
 		var max_dist = min(720.0, 480.0 + (score * 8.0))
-		var offset = randf_range(120.0, 420.0) * direction_sign
+		var offset = randf_range(min_dist, max_dist) * direction_sign
 		
 		if last_spawn_x + offset > 1072.0 or last_spawn_x + offset < 80.0:
 			offset = -offset
@@ -60,12 +72,19 @@ func _on_timer_timeout() -> void:
 
 func update_score(points: int = 1) -> void:
 	score += points
-	$Score.text = "Money: " + str(score)
-	$Timer.wait_time = max(0.8, 1.4 + (score * 0.02))
+	$Score.text = str(score) + "$"
+	$WalletIcon.scale = Vector2(1.05, 1.05)
+	var tween= create_tween()
+	tween.tween_property($WalletIcon, "scale", Vector2(0.8, 0.8), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	$Timer.wait_time = clamp(1.45 - (score * 0.008), 1 , 1.45)
 	
 	if points >= 3:
-		max_time = 8.0
-		time_left = min(max_time, time_left + 2.8)
+		max_time = 8.5	
+		time_left = min(max_time, time_left + 3.2)
 	else:
-		var bonus_time = max(0.85, 1.85 - (score * 0.04))
+		var bonus_time = $Timer.wait_time + 0.35
 		time_left = min(max_time, time_left + bonus_time)
+		
+func _on_start_button_pressed() ->void:
+	$StartScreen.visible = false
+	$Player.has_started = true

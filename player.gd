@@ -21,12 +21,15 @@ var is_running: bool = false
 var run_timer: float = 0.0
 var run_cooldown_timer: float = 0.0
 var is_intro: bool = true
+var has_started: bool = false
 var game_over: bool = false
 var is_landing: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
+	if not has_started:
+		return
 	if not is_on_floor():
 		if is_intro:
 			velocity.y += INTRO_GRAVITY * delta

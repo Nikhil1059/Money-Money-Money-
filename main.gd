@@ -11,6 +11,7 @@ var game_active: bool = false
 
 func start_game() -> void:
 	game_active = true
+	_on_timer_timeout()
 	$Timer.start()
 
 func _process(delta: float) -> void:
@@ -22,6 +23,8 @@ func _process(delta: float) -> void:
 	if max_time > 5.0 and time_left <= 5.0:
 		max_time = 5.0
 	$ClockLabel.text = "%.1fs" % max(0.0, time_left)
+	$ClockBar.max_value = max_time
+	$ClockBar.value = max(0.0, time_left)
 	
 	if time_left <= 0.0:
 		game_active = false
@@ -43,6 +46,8 @@ func _on_timer_timeout() -> void:
 		taiyaki.make_gold_bar()
 	else:
 		var direction_sign = 1.0 if randf() > 0.5 else -1.0
+		var min_dist = min(450.0, 220.0 + (score * 8.0))
+		var max_dist = min(720.0, 480.0 + (score * 8.0))
 		var offset = randf_range(120.0, 420.0) * direction_sign
 		
 		if last_spawn_x + offset > 1072.0 or last_spawn_x + offset < 80.0:
@@ -56,10 +61,11 @@ func _on_timer_timeout() -> void:
 func update_score(points: int = 1) -> void:
 	score += points
 	$Score.text = "Money: " + str(score)
-	$Timer.wait_time = max(0.65, 1.4 - (score * 0.015))
+	$Timer.wait_time = max(0.8, 1.4 + (score * 0.02))
 	
 	if points >= 3:
 		max_time = 8.0
-		time_left = min(max_time, time_left + 4.0)
+		time_left = min(max_time, time_left + 2.8)
 	else:
-		time_left = min(max_time, time_left + 2.5)
+		var bonus_time = max(0.85, 1.85 - (score * 0.04))
+		time_left = min(max_time, time_left + bonus_time)

@@ -14,8 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://bu43aorcqkdv8" path="res://Slide&Sprint/character_malePerson_run2.png" id="6_cegan"]
 [ext_resource type="Texture2D" uid="uid://c5vdutycrsj55" path="res://walk/character_malePerson_walk2.png" id="6_w48qg"]
 [ext_resource type="Texture2D" uid="uid://dcg7v6vgnidyv" path="res://Slide&Sprint/character_malePerson_slide.png" id="7_82xsv"]
+[ext_resource type="Texture2D" uid="uid://b5vk06qyhjd0y" path="res://Slide&Sprint/character_malePerson_jump.png" id="7_ryguw"]
 [ext_resource type="Texture2D" uid="uid://ybhydqyklce6" path="res://walk/character_malePerson_walk3.png" id="7_vivmo"]
 [ext_resource type="Texture2D" uid="uid://cmuek1onyts6x" path="res://walk/character_malePerson_walk4.png" id="8_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://v64duau2siy1" path="res://Slide&Sprint/character_malePerson_fall.png" id="8_d13ii"]
 [ext_resource type="Texture2D" uid="uid://w1aaag3b7u6m" path="res://Slide&Sprint/character_malePerson_side.png" id="8_getpj"]
 [ext_resource type="Texture2D" uid="uid://bf41sh3whatwr" path="res://walk/character_malePerson_walk5.png" id="9_yaehf"]
 [ext_resource type="Texture2D" uid="uid://cdckrf6ir0lnj" path="res://walk/character_malePerson_walk6.png" id="10_074og"]
@@ -59,6 +61,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ryguw")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_d13ii")
+}],
+"loop": 1,
+"name": &"JumpFall",
 "speed": 5.0
 }, {
 "frames": [{
@@ -134,6 +152,9 @@ font_size = 34
 [sub_resource type="LabelSettings" id="LabelSettings_uo1m6"]
 font_size = 64
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opw8w"]
+bg_color = Color(1, 1, 0.2627451, 1)
+
 [node name="Node" type="Node" unique_id=525450682]
 script = ExtResource("1_h2yge")
 
@@ -157,7 +178,7 @@ shape = SubResource("RectangleShape2D_h03t6")
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_opw8w")
-animation = &"Confused"
+animation = &"Fall"
 
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
@@ -215,5 +236,15 @@ offset_right = 739.0
 offset_bottom = 361.0
 text = "TIME'S UP!!"
 label_settings = SubResource("LabelSettings_uo1m6")
+
+[node name="ClockBar" type="ProgressBar" parent="." unique_id=1721605374]
+offset_left = 11.0
+offset_top = 84.0
+offset_right = 197.09953
+offset_bottom = 107.99999
+theme_override_styles/fill = SubResource("StyleBoxFlat_opw8w")
+max_value = 5.0
+value = 5.0
+show_percentage = false
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

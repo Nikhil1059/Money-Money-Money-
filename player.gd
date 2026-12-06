@@ -5,7 +5,9 @@ const RUN_SPEED = 640.0
 const SLIDE_SPEED = 900.0
 const SLIDE_DURATION = 0.28
 const SLIDE_COOLDOWN = 0.65
-const GRAVITY  = 1200.0
+const GRAVITY  = 2600.0
+const INTRO_GRAVITY = 650.0
+const JUMP_VELOCITY = -820
 const RUN_DURATION = 0.35
 const RUN_COOLDOWN = 0.8
 
@@ -25,8 +27,11 @@ var is_landing: bool = false
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
-	if  not is_on_floor():
-		velocity.y += GRAVITY * delta
+	if not is_on_floor():
+		if is_intro:
+			velocity.y += INTRO_GRAVITY * delta
+		else:
+			velocity.y += GRAVITY * delta
 	if is_intro:
 		if is_on_floor():
 			anim.play("Duck")
@@ -38,7 +43,7 @@ func _physics_process(delta: float) -> void:
 				is_intro = false
 				get_parent().start_game()
 		else:
-			anim.play("Fall")	
+			anim.play("Fall")
 			move_and_slide()
 		return
 	if game_over:
@@ -60,6 +65,9 @@ func _physics_process(delta: float) -> void:
 		is_running = true
 		run_timer = RUN_DURATION
 		run_cooldown_timer = RUN_COOLDOWN
+		
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and not is_sliding:
+			velocity.y = JUMP_VELOCITY
 	
 	#Slide
 	if Input.is_action_just_pressed("Slide") and is_on_floor() and not is_sliding and cooldown_timer <= 0.0:
@@ -91,13 +99,21 @@ func _physics_process(delta: float) -> void:
 
 			velocity.x = direction * target_speed
 			anim.flip_h = direction < 0
-		
-			if turn_timer > 0.0 and anim.sprite_frames.has_animation("Turn"):
-				anim.play("Turn")
-			elif is_running:
-				anim.play("Run")
+		else:
+			velocity.x = move_toward(velocity.x, 0, target_speed)
+			
+		if not is_on_floor():
+			if velocity.y < 0:
+				anim.play("Jump")
 			else:
-				anim.play("Walk")
+				anim.play("JumpFall")
+		elif direction != 0:
+				if turn_timer > 0.0 and anim.sprite_frames.has_animation("Turn"):
+					anim.play("Turn")
+				elif is_running:
+					anim.play("Run")
+				else:
+					anim.play("Walk")
 		else:
 			velocity.x = move_toward(velocity.x, 0, target_speed)
 			anim.play("Idle")

@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		var target_speed = WALK_SPEED
 		if is_running:
-			var run_progress = .0 - (run_timer / RUN_DURATION)
+			var run_progress = 1.0 - (run_timer / RUN_DURATION)
 			target_speed = lerp(RUN_SPEED, WALK_SPEED, run_progress)
 			
 		if direction != 0:

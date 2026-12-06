@@ -1,19 +1,37 @@
 extends Node
+
 var score = 0
 var taiyaki_scene = preload("res://taiyaki.tscn")	
 var last_spawn_x: float = 576.0
+var rush_timer: float = 10.0
+
+func _process(delta: float) -> void:
+	rush_timer -= delta
 
 func _on_timer_timeout() -> void:
 	var taiyaki = taiyaki_scene.instantiate()
+	var spawn_x: float
 	
-	#picks a spot min 120px away and max 420px away
-	var offset = randf_range(120.0, 420.0) * (1 if randf() > 0.5 else -1)
-	var spawn_x = clamp(last_spawn_x + offset, 80.0, 1072.0)
+	if rush_timer <= 0.0:
+		rush_timer = randf_range(9.0, 11.5)
+		if last_spawn_x < 576.0:
+			spawn_x = randf_range(820.0, 980.0)
+		else:
+			spawn_x = randf_range(170.0, 330.0)
+		taiyaki.make_gold_bar()
+	else:
+		var direction_sign = 1.0 if randf() > 0.5 else -1.0
+		var offset = randf_range(120.0, 420.0) * direction_sign
+		
+		if last_spawn_x + offset > 1072.0 or last_spawn_x + offset < 80.0:
+			offset = -offset
+		spawn_x = clamp(last_spawn_x + offset, 80.0, 1072.0)
+			
 	last_spawn_x = spawn_x
-	taiyaki.position = Vector2(randf_range(50,1100), -50)
+	taiyaki.position = Vector2(spawn_x, -50)
 	add_child(taiyaki)
 
-func update_score():
-	score += 1
+func update_score(points: int = 1) -> void:
+	score += points
 	$Score.text = "Money: " + str(score)
 	$Timer.wait_time = max(0.65, 1.4 - (score * 0.015))

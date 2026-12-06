@@ -5,12 +5,14 @@ var sway_speed: float = 3.0
 var sway_amount: float = 35.0
 var time_passed: float = 0.0
 var start_x: float = 0.0
+var bonus: int = 1
 
 @onready var main_scene = get_parent()
 
 func _ready() -> void:
 	start_x = position.x
-	speed = randf_range(210.0, 270.0)
+	if bonus == 1:
+		speed = randf_range(210.0, 270.0)
 	time_passed = randf_range(0.0, TAU)
 
 func _process(delta: float) -> void:
@@ -24,12 +26,81 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		get_parent().update_score()
+		get_parent().update_score(bonus)
 		queue_free()
 	elif body.name == "Ground":
 		set_process(false)
 		var tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 0.2)
 		tween.tween_callback(queue_free)
+		
+func make_gold_bar() -> void:
+	bonus = 3
+	speed = randf_range(285.0, 315.0)
+	sway_amount = 8
+	
+	$Sprite2D.visible = false
+	
+	var border = Polygon2D.new()
+	border.polygon = PackedVector2Array([
+		Vector2(-23, -12), Vector2(23, -12),
+		Vector2(30.5, 12), Vector2(-30.5, 12)
+	])
+	border.color = Color(0.45, 0.28, 0.02)
+	add_child(border)
+	
+	var body = Polygon2D.new()
+	body.polygon = PackedVector2Array([
+		Vector2(-22, -11), Vector2(22, -11),
+		Vector2(29, 11), Vector2(-29, 11)
+	])
+	body.color = Color(0.95, 0.72, 0.08)
+	add_child(body)
+	
+	var top_face = Polygon2D.new()
+	top_face.polygon = PackedVector2Array([
+		Vector2(-22, -11), Vector2(22, -11),
+		Vector2(17, -4), Vector2(-17, -4)
+	])
+	top_face.color = Color(1.0, 0.90, 0.28)
+	add_child(top_face)
+	
+	var left_bevel = Polygon2D.new()
+	left_bevel.polygon = PackedVector2Array([
+		Vector2(-22, -11), Vector2(-17, -4),
+		Vector2(-23, 8), Vector2(-29, 11)
+	])
+	left_bevel.color = Color(1.0, 0.82, 0.18)
+	add_child(left_bevel)
+	
+	var bottom_bevel = Polygon2D.new()
+	bottom_bevel.polygon = PackedVector2Array([
+		Vector2(-23, 8), Vector2(23, 8),
+		Vector2(29, 11), Vector2(-29, 11)
+	])
+	bottom_bevel.color = Color(0.72, 0.48, 0.03)
+	add_child(bottom_bevel)
+	
+	var glint = Polygon2D.new()
+	glint.polygon = PackedVector2Array([
+		Vector2(-12, -9), Vector2(-2, -9),
+		Vector2(-6, 7), Vector2(-16, 7)
+	])
+	glint.color = Color(1.0 ,0.88, 0.75)
+	add_child(glint)
+	
+	var shimmer = create_tween().set_loops()
+	shimmer.tween_property(glint, "modulate:a", 0.15, 0.35)
+	shimmer.tween_property(glint, "modulate:a", 1.0, 0.35)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	

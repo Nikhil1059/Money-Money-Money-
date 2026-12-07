@@ -50,7 +50,16 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 		return
 	if game_over:
-		anim.play("Confused")
+		if not is_on_floor():
+			velocity.x = move_toward(velocity.x, 0, WALK_SPEED * delta * 3.0)
+			if velocity.y < 0:
+				anim.play("Jump")
+			else:
+				anim.play("JumpFall")
+			move_and_slide()
+			return
+		velocity.x = 0
+		anim.play("Confused") 
 		return
 	if cooldown_timer > 0.0:
 			cooldown_timer -= delta

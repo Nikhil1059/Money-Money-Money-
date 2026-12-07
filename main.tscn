@@ -25,6 +25,10 @@
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
 [ext_resource type="Texture2D" uid="uid://prcxwmb83qfv" path="res://addons/godot-git-plugin/genericItem_color_157.png" id="23_d13ii"]
 [ext_resource type="Shader" uid="uid://b64sd04ct14vp" path="res://main.gdshader" id="24_1u8w0"]
+[ext_resource type="Material" uid="uid://cvylplsr6rack" path="res://cashBorder.tres" id="26_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://b0ergme20d4tp" path="res://walk/background/Assets/platformPack_item017.png" id="26_lswn8"]
+[ext_resource type="Texture2D" uid="uid://cml8f3s8ekynx" path="res://UI/shoppingCart.png" id="26_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://bdf2703x113kn" path="res://UI/gear.png" id="27_qsp4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h03t6"]
 size = Vector2(67, 94)
@@ -146,9 +150,6 @@ distance = -70.99999
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_opw8w"]
 size = Vector2(1152, 27)
 
-[sub_resource type="LabelSettings" id="LabelSettings_uo1m6"]
-font_size = 64
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opw8w"]
 bg_color = Color(1, 1, 1, 1)
 
@@ -192,6 +193,47 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h03t6"]
+content_margin_left = 36.0
+content_margin_top = 24.0
+content_margin_right = 36.0
+content_margin_bottom = 24.0
+bg_color = Color(0.9607843, 0.98039216, 1, 0.92156863)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.23137255, 0.50980395, 0.9647059, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.11764706, 0.2509804, 0.4509804, 0.2784314)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lswn8"]
+bg_color = Color(0.23137255, 0.50980395, 0.9647059, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsp4k"]
+bg_color = Color(0.3764706, 0.64705884, 0.98039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="Node" type="Node" unique_id=525450682]
 script = ExtResource("1_h2yge")
 
@@ -207,7 +249,7 @@ grow_vertical = 2
 texture = ExtResource("2_0odxb")
 stretch_mode = 6
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1742661720]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1742661720 groups=["player"]]
 texture_filter = 1
 position = Vector2(239, -566)
 script = ExtResource("1_0xm2m")
@@ -221,7 +263,7 @@ shape = SubResource("RectangleShape2D_h03t6")
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_opw8w")
-animation = &"Fall"
+animation = &"Confused"
 
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
@@ -255,6 +297,8 @@ shape = SubResource("WorldBoundaryShape2D_opw8w")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=578213824]
 visible = false
+position = Vector2(-1, -4)
+scale = Vector2(1.2164546, 0.995702)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=161387393]
 position = Vector2(577, 635)
@@ -268,6 +312,7 @@ offset_bottom = 649.0
 color = Color(0.0627451, 0.7019608, 0, 1)
 
 [node name="ClockLabel" type="Label" parent="." unique_id=510322922]
+visible = false
 offset_left = 28.0
 offset_top = 38.0
 offset_right = 89.0
@@ -277,16 +322,8 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 34
 text = "7.0s"
 
-[node name="GameOverLabel" type="Label" parent="." unique_id=1495988777]
-visible = false
-offset_left = 399.0
-offset_top = 273.0
-offset_right = 739.0
-offset_bottom = 361.0
-text = "TIME'S UP!!"
-label_settings = SubResource("LabelSettings_uo1m6")
-
 [node name="ClockBar" type="ProgressBar" parent="." unique_id=1721605374]
+visible = false
 offset_left = 11.0
 offset_top = 84.0
 offset_right = 173.0
@@ -313,20 +350,24 @@ material = SubResource("ShaderMaterial_opw8w")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StartScreen" unique_id=1777437826]
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -2.0
-offset_top = -1.0
-offset_right = -2.0
-offset_bottom = -1.0
+anchor_bottom = 0.74
+offset_left = -1.0
+offset_top = -75.0
+offset_right = 1.0
+offset_bottom = 164.47998
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 100
+theme_override_constants/separation = 45
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=1923189633]
@@ -360,5 +401,122 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0odxb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_a6jrf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xuqvo")
 text = "START"
+
+[node name="MenuBankLabel" type="Label" parent="StartScreen" unique_id=1028125355]
+offset_left = 986.0
+offset_top = 53.0
+offset_right = 1118.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Bank: $0"
+
+[node name="CornerButtons" type="HBoxContainer" parent="StartScreen" unique_id=554582101]
+offset_left = 34.0
+offset_top = 25.0
+offset_right = 174.0
+offset_bottom = 89.0
+theme_override_constants/separation = 12
+
+[node name="ShopButton" type="TextureButton" parent="StartScreen/CornerButtons" unique_id=1332792772]
+texture_filter = 2
+material = ExtResource("26_a6jrf")
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("26_xuqvo")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="StartScreen/CornerButtons" unique_id=601615228]
+texture_filter = 2
+material = ExtResource("26_a6jrf")
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("27_qsp4k")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HeartsContainer" type="HBoxContainer" parent="." unique_id=320587125]
+offset_left = 28.0
+offset_top = 25.0
+offset_right = 186.0
+offset_bottom = 75.0
+
+[node name="Heart1" type="TextureRect" parent="HeartsContainer" unique_id=194501574]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HeartsContainer" unique_id=545484782]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="HeartsContainer" unique_id=60736975]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="GameOverPanel" type="PanelContainer" parent="." unique_id=949236265]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h03t6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverPanel" unique_id=1759472895]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GameOverLabel" type="Label" parent="GameOverPanel/VBoxContainer" unique_id=1495988777]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 48
+text = "OUT OF HEARTS!"
+horizontal_alignment = 1
+
+[node name="CollectedLabel" type="Label" parent="GameOverPanel/VBoxContainer" unique_id=309822286]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Button" parent="GameOverPanel/VBoxContainer" unique_id=119591980]
+custom_minimum_size = Vector2(200, 48)
+custom_maximum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8784314, 0.9490196, 0.99607843, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_lswn8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qsp4k")
+text = "CONTINUE"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -30,6 +30,8 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 	elif body.name == "Ground":
 		set_process(false)
+		if get_parent().has_method("lose_heart"):
+			get_parent().lose_heart()
 		var tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 0.2)
 		tween.tween_callback(queue_free)

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://do63tyg1i88vl"]
+
+[ext_resource type="Script" uid="uid://dhmxf1vste3w8" path="res://thief.gd" id="1_m7mr6"]
+[ext_resource type="Texture2D" uid="uid://iquriichobc5" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_switch0.png" id="2_51s33"]
+[ext_resource type="Texture2D" uid="uid://c441hfnvbm8jy" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_switch1.png" id="3_puqwd"]
+[ext_resource type="Texture2D" uid="uid://b0hrxr37f6keg" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk0.png" id="4_eil51"]
+[ext_resource type="Texture2D" uid="uid://s5h1tpcdal26" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk1.png" id="5_r3k2m"]
+[ext_resource type="Texture2D" uid="uid://b3e5i6oo4q8qo" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk2.png" id="6_b187f"]
+[ext_resource type="Texture2D" uid="uid://dt3lwfx6jblmc" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk3.png" id="7_xolj4"]
+[ext_resource type="Texture2D" uid="uid://cvo7udiq564gj" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk4.png" id="8_5vua6"]
+[ext_resource type="Texture2D" uid="uid://cx56vnenpm5w8" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk5.png" id="9_4fcyn"]
+[ext_resource type="Texture2D" uid="uid://0r2j7xe3to50" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk6.png" id="10_f4dc5"]
+[ext_resource type="Texture2D" uid="uid://drj2cgmfu7bit" path="res://addons/godot-git-plugin/PNG/Poses HD/character_maleAdventurer_walk7.png" id="11_1nadu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qsp4k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_51s33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_puqwd")
+}],
+"loop": 1,
+"name": &"Peek",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_eil51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r3k2m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b187f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xolj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5vua6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4fcyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_f4dc5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1nadu")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 14.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qsp4k"]
+radius = 32.0
+height = 88.0
+
+[node name="Thief" type="Area2D" unique_id=1299070442]
+position = Vector2(-12, 7)
+script = ExtResource("1_m7mr6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1166337034]
+z_index = 10
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qsp4k")
+animation = &"Peek"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2002994919]
+position = Vector2(-5, 22)
+shape = SubResource("CapsuleShape2D_qsp4k")
+
+[node name="WarningLabel" type="Label" parent="." unique_id=953226059]
+offset_left = -60.0
+offset_top = -40.0
+offset_right = -20.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 0.3019608, 0.3019608, 1)
+theme_override_colors/font_outline_color = Color(0.12156863, 0.14117648, 0.12156863, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 42
+text = "!"

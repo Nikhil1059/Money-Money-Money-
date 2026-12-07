@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://levgd4h3y6rq"]
 
 [ext_resource type="Script" uid="uid://emo4au70v7yj" path="res://taiyaki.gd" id="1_tj7v3"]
+[ext_resource type="Material" uid="uid://cvylplsr6rack" path="res://cashBorder.tres" id="2_1s6mb"]
 [ext_resource type="Texture2D" uid="uid://bqbr6rdxt6htg" path="res://genericItem_color_158.png" id="2_o05co"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fyvqy"]
@@ -10,6 +11,7 @@ radius = 22.203604
 script = ExtResource("1_tj7v3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167513648]
+material = ExtResource("2_1s6mb")
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_o05co")
 

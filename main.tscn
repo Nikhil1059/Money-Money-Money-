@@ -268,19 +268,6 @@ animation = &"Confused"
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
 
-[node name="Score" type="Label" parent="." unique_id=1614158164]
-texture_filter = 1
-offset_left = 1080.0
-offset_top = 65.0
-offset_right = 1216.0
-offset_bottom = 111.0
-theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
-theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 33
-text = " 0$"
-script = ExtResource("4_1bvp3")
-
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=2093769350]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=830924809]
@@ -333,15 +320,53 @@ max_value = 5.0
 value = 5.0
 show_percentage = false
 
-[node name="WalletIcon" type="TextureRect" parent="." unique_id=771753842]
-offset_left = 980.0
-offset_top = 33.0
-offset_right = 1078.0
-offset_bottom = 135.0
-scale = Vector2(0.8, 0.8)
+[node name="LossLabel" type="Label" parent="." unique_id=308824348]
+offset_left = 1064.0
+offset_top = 65.0
+offset_right = 1111.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 0.23137255, 0.1882353, 1)
+theme_override_colors/font_outline_color = Color(0.12156863, 0.14117648, 0.12156863, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "-$0"
+
+[node name="MoneyHUD" type="HBoxContainer" parent="." unique_id=2126716580]
+offset_left = 992.0
+offset_top = 24.0
+offset_right = 1115.0
+offset_bottom = 119.0
+theme_override_constants/separation = 12
+
+[node name="WalletMargin" type="MarginContainer" parent="MoneyHUD" unique_id=1778776769]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = 0
+
+[node name="WalletIcon" type="TextureRect" parent="MoneyHUD/WalletMargin" unique_id=771753842]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
 texture = ExtResource("23_d13ii")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="ScoreColumn" type="VBoxContainer" parent="MoneyHUD" unique_id=1139901093]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="MoneyHUD/ScoreColumn" unique_id=1614158164]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 33
+text = " 0$"
+script = ExtResource("4_1bvp3")
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=1016692956]
 

@@ -17,22 +17,23 @@ var max_hearts: int = 3
 var game_active: bool = false
 
 func _ready() -> void:
-	$WalletIcon.pivot_offset = $WalletIcon.size / 2.0
+	$MoneyHUD/WalletMargin/WalletIcon.pivot_offset = $MoneyHUD/WalletMargin/WalletIcon.size / 2.0
 	$HeartsContainer.visible = false
 	$StartScreen/VBoxContainer/StartButton.pressed.connect(_on_start_button_pressed)
 	$GameOverPanel/VBoxContainer/MenuButton.pressed.connect(_on_menu_button_pressed)
 	$Player.visible = false
-	$WalletIcon.visible = false
-	$Score.visible = false
+	$MoneyHUD/WalletMargin/WalletIcon.visible = false
+	$MoneyHUD/ScoreColumn/Score.visible = false
+	$LossLabel.visible = false
 	$GameOverPanel.visible = false
 
 func start_game() -> void:
 	game_active = true
 	score = 0
-	thief_timer = randf_range(2.0, 5.0)
-	$Score.text = "0$"
-	$WalletIcon.visible = true
-	$Score.visible = true
+	thief_timer = randf_range(6.0, 10.0)
+	$MoneyHUD/ScoreColumn/Score.text = "0$"
+	$MoneyHUD/WalletMargin/WalletIcon.visible = true
+	$MoneyHUD/ScoreColumn/Score.visible = true
 	$HeartsContainer.visible = true
 	_on_timer_timeout()
 	$Timer.start()
@@ -88,10 +89,10 @@ func update_score(points: int = 1) -> void:
 	if not game_active:
 		return
 	score += points
-	$Score.text = str(score) + "$"
-	$WalletIcon.scale = Vector2(1.05, 1.05)
+	$MoneyHUD/ScoreColumn/Score.text = str(score) + "$"
+	$MoneyHUD/WalletMargin/WalletIcon.scale = Vector2(1.05, 1.05)
 	var tween= create_tween()
-	tween.tween_property($WalletIcon, "scale", Vector2(0.8, 0.8), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property($MoneyHUD/WalletMargin/WalletIcon, "scale", Vector2(1, 1), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	$Timer.wait_time = clamp(1.45 - (score * 0.008), 1 , 1.45)
 	
 		
@@ -129,8 +130,8 @@ func _on_menu_button_pressed() -> void:
 	$GameOverPanel.visible = false
 	$Player.visible = false
 	$HeartsContainer.visible = false
-	$WalletIcon.visible = false
-	$Score.visible = false
+	$MoneyHUD/WalletMargin/WalletIcon.visible = false
+	$MoneyHUD/ScoreColumn/Score.visible = false
 	hearts = max_hearts
 	get_tree().call_group("thieves", "queue_free")
 	for i in range(max_hearts):
@@ -145,18 +146,31 @@ func _on_menu_button_pressed() -> void:
 func spawn_thief() -> void:
 	print("spawning thif")
 	var thief = thief_scene.instantiate()
-	var from_left = randf() > 0.5
+	var from_left = randf() > 0.5	
 	thief.direction = 1.0 if from_left else -1.0
 	thief.z_index = 10
-	thief.position = Vector2(-45.0 if from_left else 1197.0, $Player.position.y)
+	thief.position = Vector2(-45.0 if from_left else 1197.0, 560.0)
 	thief.add_to_group("thieves")
 	add_child(thief)
 	
 func on_thief_steal() -> void:
 	if not game_active or score <= 0:
 		return
-	var stolen = min(score, max(3, int(score * 0.25)))
+	var stolen = min(score, max(3, int(score * 0.5)))
 	score -= stolen
-	$Score.text = str(score)+ "$"
+	$MoneyHUD/ScoreColumn/Score.text = str(score)+ "$"
+	
+	$LossLabel.text = "-$" + str(stolen)
+	$LossLabel.modulate.a = 1.0
+	$LossLabel.visible = true
+	var start_y = $LossLabel.position.y
+	
+	var tween = create_tween()
+	tween.tween_property($LossLabel, "position:y", start_y - 25.0, 0.75).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property($LossLabel, "modulate:a", 0.0, 0.75)
+	tween.tween_callback(func():
+		$LossLabel.visible = false
+		$LossLabel.position.y = start_y
+	)
 	
 			

@@ -4,6 +4,7 @@ var score = 0
 var taiyaki_scene = preload("res://taiyaki.tscn")	
 var last_spawn_x: float = 576.0
 var rush_timer: float = 10.0
+var intro_bill_timer: float = 0.0
 
 var time_left: float = 7.0
 var max_time: float = 7.0
@@ -13,13 +14,33 @@ func _ready() -> void:
 	$WalletIcon.pivot_offset = $WalletIcon.size / 2.0
 	$ClockBar.self_modulate = Color(0.2, 0.85, 0.35)
 	$StartScreen/VBoxContainer/StartButton.pressed.connect(_on_start_button_pressed)
+	$Player.visible = false
+	$WalletIcon.visible = false
+	$Score.visible = false
+	$ClockBar.visible = false
+	$ClockLabel.visible = false
 
 func start_game() -> void:
 	game_active = true
+	$WalletIcon.visible = true
+	$Score.visible = true
+	$ClockBar.visible = true
+	$ClockLabel.visible = true
 	_on_timer_timeout()
 	$Timer.start()
 
 func _process(delta: float) -> void:
+	
+	if $StartScreen.visible:
+		intro_bill_timer -= delta
+		if intro_bill_timer <= 0.0:
+			intro_bill_timer = 0.16
+			var demo_bill = taiyaki_scene.instantiate()
+			demo_bill.position= Vector2(randf_range(60.0, 1092.0), -50)
+			demo_bill.add_to_group("demo_bills")
+			add_child(demo_bill)
+		return
+	
 	if not game_active:
 		return
 	rush_timer -= delta
@@ -71,6 +92,8 @@ func _on_timer_timeout() -> void:
 	add_child(taiyaki)
 
 func update_score(points: int = 1) -> void:
+	if not game_active:
+		return
 	score += points
 	$Score.text = str(score) + "$"
 	$WalletIcon.scale = Vector2(1.05, 1.05)
@@ -86,5 +109,8 @@ func update_score(points: int = 1) -> void:
 		time_left = min(max_time, time_left + bonus_time)
 		
 func _on_start_button_pressed() ->void:
+	get_tree().set_group("demo_bills", "monitoring", false)
+	get_tree().call_group("demo_bills", "queue_free")
+	$Player.visible = true
 	$StartScreen.visible = false
 	$Player.has_started = true

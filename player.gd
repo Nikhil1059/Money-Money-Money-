@@ -29,7 +29,7 @@ var is_landing: bool = false
 
 func _physics_process(delta: float) -> void:
 	if not has_started:
-		return
+		return 
 	if not is_on_floor():
 		if is_intro:
 			velocity.y += INTRO_GRAVITY * delta

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bl4rrxrfbc8jx" path="res://player.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://byeaary6s8t7r" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c4817irta503w" path="res://character_malePerson_idle.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://qnfdy1v18x7l" path="res://walk/origbig.png" id="2_0odxb"]
 [ext_resource type="Texture2D" uid="uid://csec1pcc1df14" path="res://Slide&Sprint/character_malePerson_fallDown.png" id="3_074og"]
 [ext_resource type="Texture2D" uid="uid://dmtja675vs2la" path="res://Slide&Sprint/character_malePerson_behindBack.png" id="3_82xsv"]
 [ext_resource type="Texture2D" uid="uid://btgt76nqtmvww" path="res://Slide&Sprint/character_malePerson_duck.png" id="3_cegan"]
@@ -24,9 +25,6 @@
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
 [ext_resource type="Texture2D" uid="uid://prcxwmb83qfv" path="res://addons/godot-git-plugin/genericItem_color_157.png" id="23_d13ii"]
 [ext_resource type="Shader" uid="uid://b64sd04ct14vp" path="res://main.gdshader" id="24_1u8w0"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1bvp3"]
-load_path = "res://.godot/imported/background_blue.png-3325b4f04eecdd013a31b5b01f056689.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h03t6"]
 size = Vector2(67, 94)
@@ -148,9 +146,6 @@ distance = -70.99999
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_opw8w"]
 size = Vector2(1152, 27)
 
-[sub_resource type="LabelSettings" id="LabelSettings_opw8w"]
-font_size = 34
-
 [sub_resource type="LabelSettings" id="LabelSettings_uo1m6"]
 font_size = 64
 
@@ -161,14 +156,56 @@ bg_color = Color(1, 1, 1, 1)
 shader = ExtResource("24_1u8w0")
 shader_parameter/blur_amount = 2.8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0odxb"]
+bg_color = Color(0.18039216, 0.8, 0.44313726, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.078431375, 0.3529412, 0.19607843, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6jrf"]
+bg_color = Color(0.15294118, 0.68235296, 0.3764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.078431375, 0.3529412, 0.19607843, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
+bg_color = Color(0.27058825, 0.8784314, 0.5176471, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.078431375, 0.3529412, 0.19607843, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
 [node name="Node" type="Node" unique_id=525450682]
 script = ExtResource("1_h2yge")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=341991387]
+[node name="Background" type="TextureRect" parent="." unique_id=1808672081]
 texture_filter = 1
-position = Vector2(576.99994, 322.00003)
-scale = Vector2(17.997904, 10.113531)
-texture = SubResource("CompressedTexture2D_1bvp3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0odxb")
+stretch_mode = 6
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1742661720]
 texture_filter = 1
@@ -195,6 +232,9 @@ offset_left = 1080.0
 offset_top = 65.0
 offset_right = 1216.0
 offset_bottom = 111.0
+theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 33
 text = " 0$"
 script = ExtResource("4_1bvp3")
@@ -214,6 +254,7 @@ rotation = 4.712389
 shape = SubResource("WorldBoundaryShape2D_opw8w")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=578213824]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=161387393]
 position = Vector2(577, 635)
@@ -231,8 +272,10 @@ offset_left = 28.0
 offset_top = 38.0
 offset_right = 89.0
 offset_bottom = 83.0
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
 text = "7.0s"
-label_settings = SubResource("LabelSettings_opw8w")
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=1495988777]
 visible = false
@@ -277,18 +320,27 @@ grow_vertical = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 100
+alignment = 1
 
 [node name="TitleLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=1923189633]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 64
 text = "MONEY MONEY MONEY"
 horizontal_alignment = 1
 
 [node name="ControlsLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=791966757]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Move: A/D or Arrows
 Jump: Space/ Up Arrow
@@ -297,12 +349,16 @@ Slide: S/Down Arrow/ CTRL"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="StartScreen/VBoxContainer" unique_id=1621484526]
+texture_filter = 1
 custom_minimum_size = Vector2(220, 64)
 custom_maximum_size = Vector2(220, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_0odxb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a6jrf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xuqvo")
 text = "START"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

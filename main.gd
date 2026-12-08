@@ -1,7 +1,6 @@
 extends Node
 
-var score = 0
-var bank_money: int = 0
+var score = 200	
 var taiyaki_scene = preload("res://taiyaki.tscn")
 var thief_scene= preload("res://thief.tscn")
 var thief_timer: float = 0.0
@@ -16,7 +15,14 @@ var max_hearts: int = 3
 
 var game_active: bool = false
 
+
 const SAVE_PATH := "user://savegame.save"
+@export var debug_start_money: int = 500
+var bank_money: int = 0
+var speed_level: int = 1
+var magnet_level: int = 0
+var heart_level: int = 0
+
 
 func _ready() -> void:
 	$MoneyHUD/WalletMargin/WalletIcon.pivot_offset = $MoneyHUD/WalletMargin/WalletIcon.size / 2.0
@@ -29,10 +35,18 @@ func _ready() -> void:
 	$LossLabel.visible = false
 	$GameOverPanel.visible = false
 	$StartScreen/SettingsPanel.visible = false
+	$StartScreen/ShopPanel.visible = false
+	load_game()
 
 func start_game() -> void:
 	game_active = true
 	score = 0
+	max_hearts = min(3 + heart_level, $HeartsContainer.get_child_count())
+	hearts = max_hearts
+	for i in range($HeartsContainer.get_child_count()):
+		var h = $HeartsContainer.get_child(i)
+		h.visible = i < max_hearts
+		h.texture = tex_heart_full
 	thief_timer = randf_range(6.0, 10.0)
 	$MoneyHUD/ScoreColumn/Score.text = "0$"
 	$MoneyHUD/WalletMargin/WalletIcon.visible = true
@@ -40,6 +54,7 @@ func start_game() -> void:
 	$HeartsContainer.visible = true
 	_on_timer_timeout()
 	$Timer.start()
+	$Player.speed_multiplayer = 1.0 + ((speed_level -1) * 0.10)
 
 func _process(delta: float) -> void:
 	
@@ -126,6 +141,8 @@ func lose_heart() -> void:
 			$Timer.stop()
 			$Player.game_over = true
 			bank_money += score
+			save_game()
+			update_shop_ui()
 			$GameOverPanel/VBoxContainer/CollectedLabel.text = "Collected: $" + str(score) + "\nTotal Bank: $" + str(bank_money)
 			$GameOverPanel.visible = true
 			
@@ -176,6 +193,45 @@ func on_thief_steal() -> void:
 		$LossLabel.position.y = start_y
 	)
 	
+func save_game() -> void:
+	var cfg = ConfigFile.new()
+	cfg.set_value("player", "bank_money", bank_money)
+	cfg.set_value("upgrades", "speed_level", speed_level)
+	cfg.set_value("upgrades", "magnet_level", magnet_level)
+	cfg.set_value("upgrades", "heart_level", heart_level)
+	cfg.save(SAVE_PATH)
+	
+func load_game() -> void:
+	var cfg = ConfigFile.new()
+	if cfg.load(SAVE_PATH) == OK:
+		bank_money = cfg.get_value("player", "bank_money", 0)
+		speed_level = cfg.get_value("upgrades", "speed_level", 1)
+		magnet_level = cfg.get_value("upgrades", "magnet_level", 0)
+		heart_level = cfg.get_value("upgrades", "heart_level", 0)
+	if debug_start_money > 0:
+		bank_money = debug_start_money
+	update_shop_ui()
+	
+func update_shop_ui() -> void:
+	$StartScreen/MenuBankLabel.text = "Bank: $" + str(bank_money)
+	
+	var list = $StartScreen/ShopPanel/CenterContainer/ShopList
+	var speed_cost = speed_level * 25
+	var magnet_cost = (magnet_level + 1) * 60
+	var heart_cost = (heart_level + 1) * 100
+
+	list.get_node("SpeedRow/SpeedLabel").text = "Move Speed (Lv. " + str(speed_level) + ")"
+	list.get_node("SpeedRow/BuySpeedButton").text = "MAX" if speed_level >= 5 else "$" + str(speed_cost)
+	list.get_node("SpeedRow/BuySpeedButton").disabled = speed_level >= 5 or bank_money < speed_cost
+	
+	list.get_node("MagnetRow/MagnetLabel").text = "Coin Magnet (Lv. " + str(magnet_level) + ")"
+	list.get_node("MagnetRow/BuyMagnetButton").text ="MAX" if magnet_level >= 5 else "$" + str(magnet_cost)
+	list.get_node("MagnetRow/BuyMagnetButton").disabled = magnet_level >= 5 or bank_money < magnet_cost
+	
+	list.get_node("HeartRow/HeartLabel").text = "Extra Heart (Lv. " + str(heart_level) + ")"
+	list.get_node("HeartRow/BuyHeartButton").text = "MAX" if heart_level >= 3 else "$" + str(heart_cost)
+	list.get_node("HeartRow/BuyHeartButton").disabled = heart_level >= 3 or bank_money < heart_cost
+
 func _on_settings_button_pressed() -> void:
 	$StartScreen/SettingsPanel.visible = true
 	
@@ -184,6 +240,38 @@ func _on_close_settings_button_pressed() -> void:
 	
 func _on_mute_check_toggled(toggled_on: bool) -> void:
 	AudioServer.set_bus_mute(0, toggled_on)
+	
+func _on_shop_button_pressed() -> void:
+	update_shop_ui()
+	$StartScreen/ShopPanel.visible = true
+	
+func _on_close_shop_button_pressed() -> void:
+	$StartScreen/ShopPanel.visible = false
+	
+func _on_buy_speed_button_pressed() -> void:
+	var cost = speed_level * 25
+	if speed_level < 5 and bank_money >= cost:
+		bank_money -= cost
+		speed_level += 1
+		save_game()
+		update_shop_ui()
+func _on_buy_magnet_button_pressed() -> void:
+	var cost = (magnet_level + 1) * 60
+	if magnet_level < 5 and bank_money >= cost:
+		bank_money -= cost
+		magnet_level += 1
+		save_game()
+		update_shop_ui()
+		
+func _on_buy_heart_button_pressed() -> void:
+	var cost =(heart_level + 1) * 100
+	if heart_level < 3 and bank_money >= cost:
+		bank_money -= cost
+		heart_level += 1
+		save_game()
+		update_shop_ui()
+		
+		
 
 	
 			

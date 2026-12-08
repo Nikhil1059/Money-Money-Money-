@@ -24,6 +24,7 @@ var is_intro: bool = true
 var has_started: bool = false
 var game_over: bool = false
 var is_landing: bool = false
+var speed_multiplayer: float = 1.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 

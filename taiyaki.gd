@@ -17,12 +17,26 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	time_passed += delta
-	position.y += speed*delta
-	position.x = start_x + sin(time_passed * sway_speed) * sway_amount
-	rotation = sin(time_passed * sway_speed) * 0.25
+	var is_pulled = false
+	
+	if main_scene and "magnet_level" in main_scene and main_scene.magnet_level > 0 and main_scene.game_active:
+		var player = main_scene.get_node_or_null("Player")
+		if player and player.visible:
+			var pull_radius = 90.0 + (main_scene.magnet_level * 55.0)
+			var dist = global_position.distance_to(player.global_position)
+			var target_pos = player.get_node("CollisionShape2D").global_position
+			if dist < pull_radius:
+				is_pulled = true
+				var suction = (7.0 + main_scene.magnet_level * 2.5) * delta
+				global_position = global_position.lerp(target_pos, clamp(suction, 0.0, 1.0))
+				rotation = lerp(rotation, 0.0, 10.0 * delta)
+	if not is_pulled:
+		position.y += speed * delta
+		position.x = start_x + sin(time_passed * sway_speed) * sway_amount
+		rotation = sin(time_passed * sway_speed) * 0.25
+		
 	if position.y > 700:
 		queue_free()
-
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
@@ -94,8 +108,6 @@ func make_gold_bar() -> void:
 	var shimmer = create_tween().set_loops()
 	shimmer.tween_property(glint, "modulate:a", 0.15, 0.35)
 	shimmer.tween_property(glint, "modulate:a", 1.0, 0.35)
-	
-	
 	
 	
 	

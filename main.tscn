@@ -200,7 +200,7 @@ content_margin_left = 32.0
 content_margin_top = 24.0
 content_margin_right = 32.0
 content_margin_bottom = 24.0
-bg_color = Color(0.09411765, 0.09411765, 0.105882354, 0.78431374)
+bg_color = Color(0.09411765, 0.09411765, 0.105882354, 0.8235294)
 border_color = Color(0.2, 0.73333335, 0.53333336, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h03t6"]
@@ -551,7 +551,7 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "Move Speed (Lv. 1)"
 
-[node name="Button" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1175147416]
+[node name="BuySpeedButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1175147416]
 custom_minimum_size = Vector2(110, 42)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -590,6 +590,7 @@ custom_minimum_size = Vector2(110, 42)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("29_seu75")
 text = "$100"
 
 [node name="CloseShopButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=633672612]
@@ -625,6 +626,30 @@ texture = ExtResource("26_lswn8")
 stretch_mode = 5
 
 [node name="Heart3" type="TextureRect" parent="HeartsContainer" unique_id=60736975]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="HeartsContainer" unique_id=1226049927]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="HeartsContainer" unique_id=1989560648]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 30)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("26_lswn8")
+stretch_mode = 5
+
+[node name="Heart6" type="TextureRect" parent="HeartsContainer" unique_id=1394195496]
 texture_filter = 1
 custom_minimum_size = Vector2(10, 30)
 custom_maximum_size = Vector2(50, 50)
@@ -684,5 +709,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qsp4k")
 text = "CONTINUE"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="StartScreen/CornerButtons/ShopButton" to="." method="_on_shop_button_pressed"]
 [connection signal="pressed" from="StartScreen/CornerButtons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="StartScreen/SettingsPanel/VBoxContainer/CloseSettingsButton" to="." method="_on_close_settings_button_pressed"]
+[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow/BuySpeedButton" to="." method="_on_buy_speed_button_pressed"]
+[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/MagnetRow/BuyMagnetButton" to="." method="_on_buy_magnet_button_pressed"]
+[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/HeartRow/BuyHeartButton" to="." method="_on_buy_heart_button_pressed"]
+[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/CloseShopButton" to="." method="_on_close_shop_button_pressed"]

@@ -16,6 +16,8 @@ var max_hearts: int = 3
 
 var game_active: bool = false
 
+const SAVE_PATH := "user://savegame.save"
+
 func _ready() -> void:
 	$MoneyHUD/WalletMargin/WalletIcon.pivot_offset = $MoneyHUD/WalletMargin/WalletIcon.size / 2.0
 	$HeartsContainer.visible = false
@@ -26,6 +28,7 @@ func _ready() -> void:
 	$MoneyHUD/ScoreColumn/Score.visible = false
 	$LossLabel.visible = false
 	$GameOverPanel.visible = false
+	$StartScreen/SettingsPanel.visible = false
 
 func start_game() -> void:
 	game_active = true
@@ -172,5 +175,15 @@ func on_thief_steal() -> void:
 		$LossLabel.visible = false
 		$LossLabel.position.y = start_y
 	)
+	
+func _on_settings_button_pressed() -> void:
+	$StartScreen/SettingsPanel.visible = true
+	
+func _on_close_settings_button_pressed() -> void:
+	$StartScreen/SettingsPanel.visible = false
+	
+func _on_mute_check_toggled(toggled_on: bool) -> void:
+	AudioServer.set_bus_mute(0, toggled_on)
+
 	
 			

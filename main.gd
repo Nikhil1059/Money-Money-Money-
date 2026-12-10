@@ -34,7 +34,7 @@ func _ready() -> void:
 	$MoneyHUD/ScoreColumn/Score.visible = false
 	$LossLabel.visible = false
 	$GameOverPanel.visible = false
-	$StartScreen/SettingsPanel.visible = false
+	$ShopLayer/SettingsPanel.visible = false
 	$ShopLayer/ShopPanel.visible = false
 	load_game()
 
@@ -241,20 +241,28 @@ func update_shop_ui() -> void:
 	list.get_node("HeartRow/BuyHeartButton").disabled = heart_level >= 3 or bank_money < heart_cost
 
 func _on_settings_button_pressed() -> void:
-	$StartScreen/SettingsPanel.visible = true
+	$StartScreen/VBoxContainer.visible = false
+	$StartScreen/CornerButtons.visible = false
+	$ShopLayer/SettingsPanel.visible = true
 	
 func _on_close_settings_button_pressed() -> void:
-	$StartScreen/SettingsPanel.visible = false
+	$ShopLayer/SettingsPanel.visible = false
+	$StartScreen/VBoxContainer.visible = true
+	$StartScreen/CornerButtons.visible = true
 	
 func _on_mute_check_toggled(toggled_on: bool) -> void:
 	AudioServer.set_bus_mute(0, toggled_on)
 	
 func _on_shop_button_pressed() -> void:
+	$StartScreen/VBoxContainer.visible = false
+	$StartScreen/CornerButtons.visible = false
 	$ShopLayer/ShopPanel.visible = true
 	update_shop_ui()
 	
 func _on_close_shop_button_pressed() -> void:
 	$ShopLayer/ShopPanel.visible = false
+	$StartScreen/VBoxContainer.visible = true
+	$StartScreen/CornerButtons.visible = true
 	
 func _on_buy_speed_button_pressed() -> void:
 	var cost = speed_level * 25

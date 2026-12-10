@@ -230,19 +230,35 @@ content_margin_left = 36.0
 content_margin_top = 28.0
 content_margin_right = 36.0
 content_margin_bottom = 28.0
-bg_color = Color(0.16862746, 0.29803923, 0.49411765, 0.9019608)
+bg_color = Color(0.23137255, 0.50980395, 0.6509804, 0.81960785)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 5
-border_color = Color(0.18039216, 0.21176471, 0.27450982, 1)
+border_color = Color(0.8784314, 0.9490196, 0.99607843, 1)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.4)
+shadow_color = Color(0.047058824, 0.1764706, 0.28235295, 0.34901962)
 shadow_size = 12
 shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joxfk"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.08627451, 0.21960784, 0.3137255, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8784314, 0.9490196, 0.95686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d2t1y"]
 
@@ -461,6 +477,16 @@ script = ExtResource("4_1bvp3")
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=1016692956]
 
+[node name="BankPill" type="PanelContainer" parent="StartScreen" unique_id=579591078]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -225.0
+offset_top = 37.0
+offset_right = -75.0
+offset_bottom = 81.0
+grow_horizontal = 0
+
 [node name="ColorRect" type="ColorRect" parent="StartScreen" unique_id=1619609425]
 material = SubResource("ShaderMaterial_jq2sk")
 anchors_preset = 15
@@ -501,8 +527,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TitleLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=1923189633]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
-theme_override_constants/outline_size = 8
+theme_override_colors/font_color = Color(0.98039216, 0.8, 0.08235294, 1)
+theme_override_colors/font_shadow_color = Color(0.03529412, 0.11764706, 0.17254902, 0.6)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.07450981, 0.007843138, 1)
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 6
 theme_override_font_sizes/font_size = 64
 text = "MONEY MONEY MONEY"
 horizontal_alignment = 1
@@ -633,7 +663,7 @@ theme_override_constants/separation = 14
 
 [node name="GameOverLabel" type="Label" parent="GameOverPanel/VBoxContainer" unique_id=1495988777]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.972549, 0.44313726, 0.44313726, 1)
+theme_override_colors/font_color = Color(0.98039216, 0.8, 0.08235294, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5019608)
 theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
 theme_override_constants/shadow_offset_y = 3
@@ -642,15 +672,63 @@ theme_override_font_sizes/font_size = 48
 text = "OUT OF HEARTS!"
 horizontal_alignment = 1
 
-[node name="CollectedLabel" type="Label" parent="GameOverPanel/VBoxContainer" unique_id=309822286]
+[node name="StatsBox" type="PanelContainer" parent="GameOverPanel/VBoxContainer" unique_id=1564802003]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9529412, 0.95686275, 0.9647059, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5019608)
-theme_override_colors/font_outline_color = Color(0.6, 0, 0.73333335, 0)
-theme_override_constants/line_spacing = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_joxfk")
+
+[node name="StatsList" type="VBoxContainer" parent="GameOverPanel/VBoxContainer/StatsBox" unique_id=1932947691]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CollectedRow" type="HBoxContainer" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList" unique_id=1199178162]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList/CollectedRow" unique_id=1902263641]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7294118, 0.9019608, 0.99215686, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
 theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
+text = "COLLECTED"
+vertical_alignment = 1
+
+[node name="CollectedValueLabel" type="Label" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList/CollectedRow" unique_id=1403465875]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "$0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BankRow" type="HBoxContainer" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList" unique_id=287924752]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList/BankRow" unique_id=2051338690]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7294118, 0.9019608, 0.99215686, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 2
+text = "TOTAL BANK"
+vertical_alignment = 1
+
+[node name="BankValueLabel" type="Label" parent="GameOverPanel/VBoxContainer/StatsBox/StatsList/BankRow" unique_id=182627589]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.9019608, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "$1.2K"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="GameOverPanel/VBoxContainer" unique_id=1417828668]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
 
 [node name="MenuButton" type="Button" parent="GameOverPanel/VBoxContainer" unique_id=119591980]
 custom_minimum_size = Vector2(176, 44)
@@ -660,8 +738,8 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8784314, 0.9490196, 0.99607843, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
-theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("31_4k2k6")
 theme_override_styles/pressed = ExtResource("32_0rl1p")

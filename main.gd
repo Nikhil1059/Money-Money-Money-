@@ -36,6 +36,14 @@ func _ready() -> void:
 	$GameOverPanel.visible = false
 	$ShopLayer/SettingsPanel.visible = false
 	$ShopLayer/ShopPanel.visible = false
+	await get_tree().process_frame
+	var title_label = $StartScreen/VBoxContainer/TitleLabel
+	title_label.pivot_offset = title_label.size / 2.0
+	var start_y = title_label.position.y
+	var title_tween = create_tween().set_loops()
+	title_tween.tween_property(title_label, "position:y", start_y - 3.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	title_tween.tween_property(title_label, "position:y", start_y, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	
 	load_game()
 
 func start_game() -> void:
@@ -143,7 +151,8 @@ func lose_heart() -> void:
 			bank_money += score
 			save_game()
 			update_shop_ui()
-			$GameOverPanel/VBoxContainer/CollectedLabel.text = "Collected: $" + str(score) + "\nTotal Bank: $" + format_money(bank_money)
+			%CollectedValueLabel.text = "$" + str(score)
+			%BankValueLabel.text = "$" + format_money(bank_money)
 			$GameOverPanel.visible = true
 			
 func _on_menu_button_pressed() -> void:
@@ -289,7 +298,7 @@ func _on_mute_toggle_button_toggled(toggled_on: bool) -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), toggled_on)
 	
 		
-		
+	
 
 	
 			

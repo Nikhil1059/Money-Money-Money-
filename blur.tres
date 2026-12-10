@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cxqmoxc066wv8"]
+
+[ext_resource type="Shader" uid="uid://b64sd04ct14vp" path="res://main.gdshader" id="1_fc23q"]
+
+[resource]
+shader = ExtResource("1_fc23q")
+shader_parameter/blur_amount = 3.0000001425
+shader_parameter/tint_color = Color(0.05882353, 0.07058824, 0.09019608, 0)

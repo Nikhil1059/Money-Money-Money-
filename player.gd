@@ -100,10 +100,10 @@ func _physics_process(delta: float) -> void:
 		if slide_timer <= 0.0:
 			is_sliding = false
 	else:
-		var target_speed = WALK_SPEED
+		var target_speed = WALK_SPEED * speed_multiplayer
 		if is_running:
 			var run_progress = 1.0 - (run_timer / RUN_DURATION)
-			target_speed = lerp(RUN_SPEED, WALK_SPEED, run_progress)
+			target_speed = lerp(RUN_SPEED, WALK_SPEED, run_progress) * speed_multiplayer
 			
 		if direction != 0:
 			if sign(direction) != sign(last_facing):

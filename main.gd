@@ -1,6 +1,6 @@
 extends Node
 
-var score = 200	
+var score = 0
 var taiyaki_scene = preload("res://taiyaki.tscn")
 var thief_scene= preload("res://thief.tscn")
 var thief_timer: float = 0.0
@@ -17,7 +17,7 @@ var game_active: bool = false
 
 
 const SAVE_PATH := "user://savegame.save"
-@export var debug_start_money: int = 500
+@export var debug_start_money: int = 1200
 var bank_money: int = 0
 var speed_level: int = 1
 var magnet_level: int = 0
@@ -143,7 +143,7 @@ func lose_heart() -> void:
 			bank_money += score
 			save_game()
 			update_shop_ui()
-			$GameOverPanel/VBoxContainer/CollectedLabel.text = "Collected: $" + str(score) + "\nTotal Bank: $" + str(bank_money)
+			$GameOverPanel/VBoxContainer/CollectedLabel.text = "Collected: $" + str(score) + "\nTotal Bank: $" + format_money(bank_money)
 			$GameOverPanel.visible = true
 			
 func _on_menu_button_pressed() -> void:
@@ -212,8 +212,16 @@ func load_game() -> void:
 		bank_money = debug_start_money
 	update_shop_ui()
 	
+func format_money(amount: int) -> String:
+	if amount >= 1000:
+		var k_val = snapped(amount / 1000.0, 0.1)
+		if is_equal_approx(k_val, int(k_val)):
+			return str(int(k_val)) + "k"
+		return str(k_val) + "k"
+	return str(amount)
+
 func update_shop_ui() -> void:
-	$StartScreen/MenuBankLabel.text = "Bank: $" + str(bank_money)
+	$StartScreen/VBoxContainer/MenuBankLabel.text = "Bank: $" + format_money(bank_money)
 	
 	var list = $StartScreen/ShopPanel/CenterContainer/ShopList
 	var speed_cost = speed_level * 25

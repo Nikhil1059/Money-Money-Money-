@@ -6,6 +6,7 @@ var sway_amount: float = 35.0
 var time_passed: float = 0.0
 var start_x: float = 0.0
 var bonus: int = 1
+var has_landed: bool = false
 
 @onready var main_scene = get_parent()
 
@@ -16,19 +17,24 @@ func _ready() -> void:
 	time_passed = randf_range(0.0, TAU)
 
 func _process(delta: float) -> void:
+	if has_landed:
+		return
+
 	time_passed += delta
 	var is_pulled = false
 	
 	if main_scene and "magnet_level" in main_scene and main_scene.magnet_level > 0 and main_scene.game_active:
 		var player = main_scene.get_node_or_null("Player")
 		if player and player.visible:
-			var pull_radius = 90.0 + (main_scene.magnet_level * 55.0)
-			var dist = global_position.distance_to(player.global_position)
-			var target_pos = player.get_node("CollisionShape2D").global_position
-			if dist < pull_radius:
+			var target_pos = player.get_node("AnimatedSprite2D").global_position
+			var pull_radius = 65.0 + (main_scene.magnet_level * 22.0)
+			var dist = global_position.distance_to(target_pos)
+
+			if dist < pull_radius and abs(position.x - start_x) < 120.0:
 				is_pulled = true
-				var suction = (7.0 + main_scene.magnet_level * 2.5) * delta
+				var suction = (2.8 + main_scene.magnet_level * 1.1) * delta
 				global_position = global_position.lerp(target_pos, clamp(suction, 0.0, 1.0))
+				position.y += speed * 0.45 * delta
 				rotation = lerp(rotation, 0.0, 10.0 * delta)
 	if not is_pulled:
 		position.y += speed * delta
@@ -39,10 +45,15 @@ func _process(delta: float) -> void:
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
+	if has_landed:
+		return
+	
 	if body.name == "Player":
+		has_landed = true
 		get_parent().update_score(bonus)
 		queue_free()
 	elif body.name == "Ground":
+		has_landed = true
 		set_process(false)
 		if get_parent().has_method("lose_heart"):
 			get_parent().lose_heart()

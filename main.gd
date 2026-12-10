@@ -250,9 +250,6 @@ func _on_close_settings_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
 	
-func _on_mute_check_toggled(toggled_on: bool) -> void:
-	AudioServer.set_bus_mute(0, toggled_on)
-	
 func _on_shop_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
@@ -284,8 +281,13 @@ func _on_buy_heart_button_pressed() -> void:
 	if heart_level < 3 and bank_money >= cost:
 		bank_money -= cost
 		heart_level += 1
-		save_game()
+		save_game()	
 		update_shop_ui()
+		
+func _on_mute_toggle_button_toggled(toggled_on: bool) -> void:
+	%MuteToggleButton.text = "ON" if toggled_on else "OFF"
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), toggled_on)
+	
 		
 		
 

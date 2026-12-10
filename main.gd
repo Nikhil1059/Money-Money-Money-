@@ -35,7 +35,7 @@ func _ready() -> void:
 	$LossLabel.visible = false
 	$GameOverPanel.visible = false
 	$StartScreen/SettingsPanel.visible = false
-	$StartScreen/ShopPanel.visible = false
+	$ShopLayer/ShopPanel.visible = false
 	load_game()
 
 func start_game() -> void:
@@ -223,7 +223,7 @@ func format_money(amount: int) -> String:
 func update_shop_ui() -> void:
 	$StartScreen/VBoxContainer/MenuBankLabel.text = "Bank: $" + format_money(bank_money)
 	
-	var list = $StartScreen/ShopPanel/CenterContainer/ShopList
+	var list = $ShopLayer/ShopPanel/CenterContainer/ShopList
 	var speed_cost = speed_level * 25
 	var magnet_cost = (magnet_level + 1) * 60
 	var heart_cost = (heart_level + 1) * 100
@@ -250,11 +250,11 @@ func _on_mute_check_toggled(toggled_on: bool) -> void:
 	AudioServer.set_bus_mute(0, toggled_on)
 	
 func _on_shop_button_pressed() -> void:
+	$ShopLayer/ShopPanel.visible = true
 	update_shop_ui()
-	$StartScreen/ShopPanel.visible = true
 	
 func _on_close_shop_button_pressed() -> void:
-	$StartScreen/ShopPanel.visible = false
+	$ShopLayer/ShopPanel.visible = false
 	
 func _on_buy_speed_button_pressed() -> void:
 	var cost = speed_level * 25

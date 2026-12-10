@@ -155,6 +155,35 @@ size = Vector2(1152, 27)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opw8w"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="Shader" id="Shader_seu75"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear;
+uniform float blur_amount : hint_range(0.0, 10) = 4.0;
+uniform vec4 tint_color : source_color = vec4(0.06, 0.07, 0.09, 0.42);
+
+void fragment(){
+	vec2 pixel_size = SCREEN_PIXEL_SIZE * blur_amount;
+	vec4 col = vec4(0.0);
+	float total = 0.0;
+	
+	for (float x = -2.0; x <= 2.0; x += 1.0) {
+		for (float y = -2.0; y <= 2.0; y += 1.0) {
+			float weight = 1.0 - (length(vec2(x,y)) / 3.5);
+			col += texture(screen_texture, SCREEN_UV + vec2(x, y) * pixel_size) * weight;
+			total += weight;
+		}
+	}
+	
+	vec4 blurred = col / total;
+	COLOR = mix(blurred, vec4(tint_color.rgb, 1.0), tint_color.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jq2sk"]
+shader = SubResource("Shader_seu75")
+shader_parameter/blur_amount = 1.8000000855
+shader_parameter/tint_color = Color(0.05882353, 0.07058824, 0.09019608, 0.19607843)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0odxb"]
 bg_color = Color(0.18039216, 0.8, 0.44313726, 1)
 border_width_left = 3
@@ -239,6 +268,9 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kq58d"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="Node" type="Node" unique_id=525450682]
 script = ExtResource("1_h2yge")
@@ -377,7 +409,7 @@ script = ExtResource("4_1bvp3")
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=1016692956]
 
 [node name="ColorRect" type="ColorRect" parent="StartScreen" unique_id=1619609425]
-material = ExtResource("30_seu75")
+material = SubResource("ShaderMaterial_jq2sk")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -514,103 +546,6 @@ theme_override_styles/normal = ExtResource("29_seu75")
 theme_override_styles/hover = ExtResource("30_htxhm")
 text = "Back"
 
-[node name="ShopPanel" type="PanelContainer" parent="StartScreen" unique_id=1185169700]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fyvqy")
-
-[node name="BlurBackdrop" type="ColorRect" parent="StartScreen/ShopPanel" unique_id=67642769]
-visible = false
-material = ExtResource("30_seu75")
-layout_mode = 2
-offset_transform_scale = Vector2(1.08, 1.08)
-
-[node name="CenterContainer" type="CenterContainer" parent="StartScreen/ShopPanel" unique_id=650659651]
-layout_mode = 2
-
-[node name="ShopList" type="VBoxContainer" parent="StartScreen/ShopPanel/CenterContainer" unique_id=783902447]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="ShopTitle" type="Label" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=1760219117]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
-theme_override_colors/font_outline_color = Color(0.03529412, 0.03529412, 0.043137256, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 38
-text = "UPGRADE SHOP"
-horizontal_alignment = 1
-
-[node name="SpeedRow" type="HBoxContainer" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=685331012]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="SpeedLabel" type="Label" parent="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1810089094]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "Move Speed (Lv. 1)"
-
-[node name="BuySpeedButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1175147416]
-custom_minimum_size = Vector2(110, 42)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("29_seu75")
-theme_override_styles/hover = ExtResource("30_htxhm")
-text = "$25"
-
-[node name="MagnetRow" type="HBoxContainer" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=1871250833]
-layout_mode = 2
-
-[node name="MagnetLabel" type="Label" parent="StartScreen/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=514128587]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "Coin Magnet (Lv. 0)  "
-
-[node name="BuyMagnetButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=1548594030]
-custom_minimum_size = Vector2(110, 42)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("29_seu75")
-theme_override_styles/hover = ExtResource("30_htxhm")
-text = "$60"
-
-[node name="HeartRow" type="HBoxContainer" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=2084951254]
-layout_mode = 2
-
-[node name="HeartLabel" type="Label" parent="StartScreen/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=701889142]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 22
-text = "Extra Heart (Lv. 0)"
-
-[node name="BuyHeartButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=1449307470]
-custom_minimum_size = Vector2(110, 42)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("29_seu75")
-text = "$100"
-
-[node name="CloseShopButton" type="Button" parent="StartScreen/ShopPanel/CenterContainer/ShopList" unique_id=633672612]
-custom_minimum_size = Vector2(150, 44)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = ExtResource("29_seu75")
-theme_override_styles/hover = ExtResource("30_htxhm")
-text = "BACK"
-
 [node name="HeartsContainer" type="HBoxContainer" parent="." unique_id=320587125]
 offset_left = 28.0
 offset_top = 25.0
@@ -716,11 +651,110 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_lswn8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qsp4k")
 text = "CONTINUE"
 
+[node name="ShopLayer" type="CanvasLayer" parent="." unique_id=66325318]
+layer = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="ShopLayer" unique_id=1185169700]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kq58d")
+
+[node name="BlurBackdrop" type="ColorRect" parent="ShopLayer/ShopPanel" unique_id=67642769]
+material = ExtResource("30_seu75")
+layout_mode = 2
+offset_transform_scale = Vector2(1.08, 1.08)
+
+[node name="CenterContainer" type="CenterContainer" parent="ShopLayer/ShopPanel" unique_id=650659651]
+layout_mode = 2
+
+[node name="ShopList" type="VBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer" unique_id=783902447]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ShopTitle" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=1760219117]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.03529412, 0.043137256, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "UPGRADE SHOP"
+horizontal_alignment = 1
+
+[node name="SpeedRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=685331012]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SpeedLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1810089094]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Move Speed (Lv. 1)"
+
+[node name="BuySpeedButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1175147416]
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("29_seu75")
+theme_override_styles/hover = ExtResource("30_htxhm")
+text = "$25"
+
+[node name="MagnetRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=1871250833]
+layout_mode = 2
+
+[node name="MagnetLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=514128587]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Coin Magnet (Lv. 0)  "
+
+[node name="BuyMagnetButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=1548594030]
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("29_seu75")
+theme_override_styles/hover = ExtResource("30_htxhm")
+text = "$60"
+
+[node name="HeartRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=2084951254]
+layout_mode = 2
+
+[node name="HeartLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=701889142]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Extra Heart (Lv. 0)"
+
+[node name="BuyHeartButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=1449307470]
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("29_seu75")
+text = "$100"
+
+[node name="CloseShopButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=633672612]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("29_seu75")
+theme_override_styles/hover = ExtResource("30_htxhm")
+text = "BACK"
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="StartScreen/CornerButtons/ShopButton" to="." method="_on_shop_button_pressed"]
 [connection signal="pressed" from="StartScreen/CornerButtons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="StartScreen/SettingsPanel/VBoxContainer/CloseSettingsButton" to="." method="_on_close_settings_button_pressed"]
-[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/SpeedRow/BuySpeedButton" to="." method="_on_buy_speed_button_pressed"]
-[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/MagnetRow/BuyMagnetButton" to="." method="_on_buy_magnet_button_pressed"]
-[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/HeartRow/BuyHeartButton" to="." method="_on_buy_heart_button_pressed"]
-[connection signal="pressed" from="StartScreen/ShopPanel/CenterContainer/ShopList/CloseShopButton" to="." method="_on_close_shop_button_pressed"]
+[connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow/BuySpeedButton" to="." method="_on_buy_speed_button_pressed"]
+[connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow/BuyMagnetButton" to="." method="_on_buy_magnet_button_pressed"]
+[connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/HeartRow/BuyHeartButton" to="." method="_on_buy_heart_button_pressed"]
+[connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/CloseShopButton" to="." method="_on_close_shop_button_pressed"]

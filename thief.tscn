@@ -56,8 +56,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qsp4k"]
-radius = 32.0
-height = 88.0
+radius = 24.0
+height = 72.0
 
 [node name="Thief" type="Area2D" unique_id=1299070442]
 position = Vector2(-12, 7)
@@ -70,7 +70,7 @@ sprite_frames = SubResource("SpriteFrames_qsp4k")
 animation = &"Peek"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2002994919]
-position = Vector2(-5, 22)
+position = Vector2(0, 30)
 shape = SubResource("CapsuleShape2D_qsp4k")
 
 [node name="WarningLabel" type="Label" parent="." unique_id=953226059]

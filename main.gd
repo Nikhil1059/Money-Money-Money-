@@ -36,6 +36,7 @@ func _ready() -> void:
 	$GameOverPanel.visible = false
 	$ShopLayer/SettingsPanel.visible = false
 	$ShopLayer/ShopPanel.visible = false
+	$StartScreen/BankPill/MenuBankHud.visible = true
 	await get_tree().process_frame
 	var title_label = $StartScreen/VBoxContainer/TitleLabel
 	title_label.pivot_offset = title_label.size / 2.0
@@ -128,6 +129,7 @@ func _on_start_button_pressed() ->void:
 	$Player.visible = true
 	$StartScreen.visible = false
 	$Player.has_started = true
+	$StartScreen/BankPill/MenuBankHud.visible = false
 	
 func lose_heart() -> void:
 		if not game_active or hearts <= 0:
@@ -171,6 +173,7 @@ func _on_menu_button_pressed() -> void:
 	$Player.is_landing = false
 	$Player.position = Vector2(576, -60)
 	$StartScreen.visible = true
+	$StartScreen/BankPill/MenuBankHud.visible = true
 	
 func spawn_thief() -> void:
 	print("spawning thif")
@@ -230,7 +233,7 @@ func format_money(amount: int) -> String:
 	return str(amount)
 
 func update_shop_ui() -> void:
-	$StartScreen/VBoxContainer/MenuBankLabel.text = "Bank: $" + format_money(bank_money)
+	%MenuBankLabel.text = "$" + format_money(bank_money)
 	
 	var list = $ShopLayer/ShopPanel/CenterContainer/ShopList
 	var speed_cost = speed_level * 25
@@ -253,15 +256,18 @@ func _on_settings_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
 	$ShopLayer/SettingsPanel.visible = true
+	$StartScreen/BankPill/MenuBankHud.visible = false
 	
 func _on_close_settings_button_pressed() -> void:
 	$ShopLayer/SettingsPanel.visible = false
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
+	$StartScreen/BankPill/MenuBankHud.visible = true
 	
 func _on_shop_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
+	$StartScreen/BankPill/MenuBankHud.visible = true
 	$ShopLayer/ShopPanel.visible = true
 	update_shop_ui()
 	
@@ -269,6 +275,7 @@ func _on_close_shop_button_pressed() -> void:
 	$ShopLayer/ShopPanel.visible = false
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
+	$StartScreen/BankPill/MenuBankHud.visible = true
 	
 func _on_buy_speed_button_pressed() -> void:
 	var cost = speed_level * 25

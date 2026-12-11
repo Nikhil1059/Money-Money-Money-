@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://cdckrf6ir0lnj" path="res://walk/character_malePerson_walk6.png" id="10_074og"]
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
 [ext_resource type="Texture2D" uid="uid://prcxwmb83qfv" path="res://addons/godot-git-plugin/genericItem_color_157.png" id="23_d13ii"]
+[ext_resource type="Texture2D" uid="uid://bqbr6rdxt6htg" path="res://genericItem_color_158.png" id="25_facbu"]
 [ext_resource type="Material" uid="uid://cvylplsr6rack" path="res://cashBorder.tres" id="26_a6jrf"]
 [ext_resource type="Texture2D" uid="uid://b0ergme20d4tp" path="res://walk/background/Assets/platformPack_item017.png" id="26_lswn8"]
 [ext_resource type="Texture2D" uid="uid://cml8f3s8ekynx" path="res://UI/shoppingCart.png" id="26_xuqvo"]
@@ -224,6 +225,22 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_facbu"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.17505357, 0.23717412, 0.38428086, 0.9019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.2, 0.25490198, 0.33333334, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h03t6"]
 content_margin_left = 36.0
@@ -477,16 +494,6 @@ script = ExtResource("4_1bvp3")
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=1016692956]
 
-[node name="BankPill" type="PanelContainer" parent="StartScreen" unique_id=579591078]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -225.0
-offset_top = 37.0
-offset_right = -75.0
-offset_bottom = 81.0
-grow_horizontal = 0
-
 [node name="ColorRect" type="ColorRect" parent="StartScreen" unique_id=1619609425]
 material = SubResource("ShaderMaterial_jq2sk")
 anchors_preset = 15
@@ -511,19 +518,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 45
 alignment = 1
-
-[node name="MenuBankLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=1028125355]
-layout_mode = 2
-size_flags_horizontal = 8
-offset_transform_enabled = true
-offset_transform_position = Vector2(-40, -20)
-theme_override_colors/font_color = Color(1, 0.8352941, 0.30980393, 1)
-theme_override_colors/font_outline_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
-text = "Bank: $0"
-horizontal_alignment = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="TitleLabel" type="Label" parent="StartScreen/VBoxContainer" unique_id=1923189633]
 layout_mode = 2
@@ -588,6 +582,49 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("27_qsp4k")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="BankPill" type="PanelContainer" parent="StartScreen" unique_id=1240602893]
+offset_left = 977.0
+offset_top = 39.0
+offset_right = 1154.0
+offset_bottom = 103.0
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-50, -12)
+theme_override_styles/panel = SubResource("StyleBoxFlat_facbu")
+
+[node name="MenuBankHud" type="HBoxContainer" parent="StartScreen/BankPill" unique_id=993999169]
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(10, 20)
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="CashIcon" type="TextureRect" parent="StartScreen/BankPill/MenuBankHud" unique_id=1535387183]
+custom_minimum_size = Vector2(100, 64)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, -20)
+texture = ExtResource("25_facbu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuBankLabel" type="Label" parent="StartScreen/BankPill/MenuBankHud" unique_id=1028125355]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-40, -20)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 26
+text = "$1.2k"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="HeartsContainer" type="HBoxContainer" parent="." unique_id=320587125]
 offset_left = 28.0

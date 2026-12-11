@@ -469,7 +469,7 @@ theme_override_constants/margin_top = -8
 theme_override_constants/margin_bottom = 0
 
 [node name="WalletIcon" type="TextureRect" parent="MoneyHUD/WalletMargin" unique_id=771753842]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 size_flags_vertical = 0
 size_flags_stretch_ratio = 0.0
@@ -634,7 +634,7 @@ offset_bottom = 75.0
 
 [node name="Heart1" type="TextureRect" parent="HeartsContainer" unique_id=194501574]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")
@@ -642,7 +642,7 @@ stretch_mode = 5
 
 [node name="Heart2" type="TextureRect" parent="HeartsContainer" unique_id=545484782]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")
@@ -650,7 +650,7 @@ stretch_mode = 5
 
 [node name="Heart3" type="TextureRect" parent="HeartsContainer" unique_id=60736975]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")
@@ -658,7 +658,7 @@ stretch_mode = 5
 
 [node name="Heart4" type="TextureRect" parent="HeartsContainer" unique_id=1226049927]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")
@@ -666,7 +666,7 @@ stretch_mode = 5
 
 [node name="Heart5" type="TextureRect" parent="HeartsContainer" unique_id=1989560648]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")
@@ -674,7 +674,7 @@ stretch_mode = 5
 
 [node name="Heart6" type="TextureRect" parent="HeartsContainer" unique_id=1394195496]
 texture_filter = 1
-custom_minimum_size = Vector2(10, 30)
+custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("26_lswn8")

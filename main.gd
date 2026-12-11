@@ -8,8 +8,9 @@ var last_spawn_x: float = 576.0
 var rush_timer: float = 10.0
 var intro_bill_timer: float = 0.0
 
-var tex_heart_full = preload("res://walk/background/Assets/platformPack_item017.png")
-var tex_heart_empty = preload("res://walk/background/Assets/platformPack_item005.png")
+var tex_heart_sheet = preload("res://addons/godot-git-plugin/WH0Mou.png")
+var tex_heart_full:= AtlasTexture.new()
+var tex_heart_empty:= AtlasTexture.new()
 var hearts: int = 3
 var max_hearts: int = 3
 
@@ -44,7 +45,16 @@ func _ready() -> void:
 	var title_tween = create_tween().set_loops()
 	title_tween.tween_property(title_label, "position:y", start_y - 3.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	title_tween.tween_property(title_label, "position:y", start_y, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	
+	var w = tex_heart_sheet.get_width() / 3.0
+	var h = tex_heart_sheet.get_height()
+	var pad_y = h * 0.30
+	var crop_h = h * 0.40
+	tex_heart_full.atlas = tex_heart_sheet
+	tex_heart_full.region = Rect2(0, pad_y, w, crop_h)
+	tex_heart_empty.atlas = tex_heart_sheet
+	tex_heart_empty.region = Rect2(w, pad_y, w, crop_h)
+	tex_heart_full.filter_clip = true
+	tex_heart_empty.filter_clip = true
 	load_game()
 
 func start_game() -> void:
@@ -290,7 +300,7 @@ func _on_settings_button_pressed() -> void:
 	open_panel_from_button($ShopLayer/SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	
 func _on_close_settings_button_pressed() -> void:
-	await close_panel_to_button($ShopLayer/SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
+	await close_panel_to_button($ShopLayer/	SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
 	$StartScreen/BankPill/MenuBankHud.visible = true

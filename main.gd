@@ -110,6 +110,7 @@ func _on_timer_timeout() -> void:
 			
 	last_spawn_x = spawn_x
 	taiyaki.position = Vector2(spawn_x, -50)
+	taiyaki.add_to_group("active_bills")
 	add_child(taiyaki)
 
 func update_score(points: int = 1) -> void:
@@ -165,6 +166,8 @@ func _on_menu_button_pressed() -> void:
 	$MoneyHUD/ScoreColumn/Score.visible = false
 	hearts = max_hearts
 	get_tree().call_group("thieves", "queue_free")
+	get_tree().set_group("active_bills", "monitoring", false)
+	get_tree().call_group("active_bills", "queue_free")
 	for i in range(max_hearts):
 		$HeartsContainer.get_child(i).texture = tex_heart_full
 	$Player.game_over = false
@@ -252,14 +255,42 @@ func update_shop_ui() -> void:
 	list.get_node("HeartRow/BuyHeartButton").text = "MAX" if heart_level >= 3 else "$" + str(heart_cost)
 	list.get_node("HeartRow/BuyHeartButton").disabled = heart_level >= 3 or bank_money < heart_cost
 
+func open_panel_from_button(panel:Control, btn: Control) -> void:
+	panel.visible = true
+	await get_tree().process_frame
+	panel.pivot_offset = panel.size / 2.0
+	var target_pos = panel.position
+	var btn_center = btn.get_global_rect().get_center()
+	panel.position = btn_center - panel.pivot_offset
+	panel.scale = Vector2(0.05, 0.05)
+	panel.modulate.a = 0.0
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(panel, "position", target_pos, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(panel, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.22)
+	
+func close_panel_to_button(panel: Control, btn: Control) -> void:
+	panel.pivot_offset = panel.size / 2.0
+	var original_pos = panel.position
+	var btn_center = btn.get_global_rect().get_center()
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(panel, "position", btn_center - panel.pivot_offset, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(panel, "scale", Vector2(0.05, 0.05), 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.22)
+	await tween.finished
+	panel.visible = false
+	panel.position = original_pos
+	panel.scale = Vector2.ONE
+	panel.modulate.a = 1.0
+
 func _on_settings_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
-	$ShopLayer/SettingsPanel.visible = true
 	$StartScreen/BankPill/MenuBankHud.visible = false
+	open_panel_from_button($ShopLayer/SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	
 func _on_close_settings_button_pressed() -> void:
-	$ShopLayer/SettingsPanel.visible = false
+	await close_panel_to_button($ShopLayer/SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
 	$StartScreen/BankPill/MenuBankHud.visible = true
@@ -268,11 +299,11 @@ func _on_shop_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
 	$StartScreen/BankPill/MenuBankHud.visible = true
-	$ShopLayer/ShopPanel.visible = true
 	update_shop_ui()
+	open_panel_from_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	
 func _on_close_shop_button_pressed() -> void:
-	$ShopLayer/ShopPanel.visible = false
+	await close_panel_to_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
 	$StartScreen/BankPill/MenuBankHud.visible = true

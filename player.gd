@@ -27,6 +27,11 @@ var is_landing: bool = false
 var speed_multiplayer: float = 1.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+var skin_suffix: String = ""
+
+func set_skin_suffix(new_suffix: String) -> void:
+	skin_suffix = new_suffix
+	$AnimatedSprite2D.play("idle" + skin_suffix)
 
 func _physics_process(delta: float) -> void:
 	if not has_started:

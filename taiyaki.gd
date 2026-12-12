@@ -65,8 +65,10 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body.name == "Player" and main_scene.game_active:
 		has_landed = true
-		get_parent().update_score(bonus)
+		main_scene.update_score(bonus)
+		main_scene.spawn_floating_text(global_position, bonus)
 		queue_free()
+		
 	elif body.name == "Ground" and main_scene.game_active:
 		has_landed = true
 		set_process(false)

@@ -146,6 +146,32 @@ func update_score(points: int = 1) -> void:
 	tween.tween_property($MoneyHUD/WalletMargin/WalletIcon, "scale", Vector2(1, 1), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	$Timer.wait_time = clamp(1.45 - (score * 0.008), 1 , 1.45)
 	
+func spawn_floating_text(world_pos: Vector2, amount: int) -> void:
+	var lbl = Label.new()
+	lbl.text = "+$" + str(amount)
+	lbl.z_index = 20
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	var custom_font = $LossLabel.get_theme_font("font")
+	if custom_font:
+		lbl.add_theme_font_override("font", custom_font)
+	lbl.add_theme_font_size_override("font_size", 26 if amount > 1 else 20)
+	lbl.add_theme_color_override("font_color", Color("#FFD15C") if amount > 1 else Color("#5CFF7A"))
+	lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08, 1.0))
+	lbl.add_theme_constant_override("outline_size", 4)
+	
+	lbl.position = world_pos + Vector2(randf_range(-18.0, 18), -28.0)
+	add_child(lbl)
+	
+	await get_tree().process_frame
+	lbl.pivot_offset =lbl.size / 2.0
+	lbl.scale = Vector2(0.6, 0.6)
+	
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(lbl, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(lbl, "position:y", lbl.position.y- 42.0, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(lbl, "modulate:a", 0.0, 0.35).set_delay(0.30)
+	tween.chain().tween_callback(lbl.queue_free)
 		
 func _on_start_button_pressed() ->void:
 	get_tree().set_group("demo_bills", "monitoring", false)

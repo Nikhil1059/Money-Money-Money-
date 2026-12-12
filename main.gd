@@ -138,9 +138,11 @@ func _on_start_button_pressed() ->void:
 	get_tree().set_group("demo_bills", "monitoring", false)
 	get_tree().call_group("demo_bills", "queue_free")
 	$Player.visible = true
+	$Player/CollisionShape2D.set_deferred("disabled", false)
 	$StartScreen.visible = false
 	$Player.has_started = true
 	$ShopLayer/BankPill/MenuBankHud.visible = false
+	$ShopLayer/BankPill.visible = false
 	
 func lose_heart() -> void:
 		if not game_active or hearts <= 0:
@@ -160,6 +162,8 @@ func lose_heart() -> void:
 		if hearts <= 0:
 			game_active = false
 			$Timer.stop()
+			get_tree().set_group("thieves", "monitoring", false)
+			get_tree().call_group("thieves", "queue_free")
 			$Player.game_over = true
 			bank_money += score
 			save_game()
@@ -171,6 +175,7 @@ func lose_heart() -> void:
 func _on_menu_button_pressed() -> void:
 	$GameOverPanel.visible = false
 	$Player.visible = false
+	$Player/CollisionShape2D.set_deferred("disabled", true)
 	$HeartsContainer.visible = false
 	$MoneyHUD/WalletMargin/WalletIcon.visible = false
 	$MoneyHUD/ScoreColumn/Score.visible = false
@@ -187,6 +192,7 @@ func _on_menu_button_pressed() -> void:
 	$Player.position = Vector2(576, -60)
 	$StartScreen.visible = true
 	$ShopLayer/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill.visible = true
 	
 func spawn_thief() -> void:
 	print("spawning thif")

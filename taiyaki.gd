@@ -7,11 +7,18 @@ var time_passed: float = 0.0
 var start_x: float = 0.0
 var bonus: int = 1
 var has_landed: bool = false
+var flutter_time: float = randf() * TAU
+var flutter_speed: float = randf_range(2.2, 3.2)
+var base_scale_x: float = 1.0
+var is_gold: bool = false
 
 @onready var main_scene = get_parent()
+@onready var sprite: Sprite2D = $Sprite2D
+
 
 func _ready() -> void:
 	start_x = position.x
+	base_scale_x = sprite.scale.x
 	if bonus == 1:
 		speed = randf_range(210.0, 270.0)
 	time_passed = randf_range(0.0, TAU)
@@ -43,12 +50,20 @@ func _process(delta: float) -> void:
 		
 	if position.y > 700:
 		queue_free()
+		
+	flutter_time += delta * flutter_speed
+	if not is_gold:
+		var squash = lerpf(0.65, 1.0, (cos(flutter_time) + 1.0) * 0.5)
+		sprite.scale.x = base_scale_x * squash
+		sprite.rotation = sin(flutter_time * 0.5) * 0.14
+	else:
+		sprite.rotation = sin(flutter_time * 0.4) * 0.06
 
 func _on_body_entered(body: Node2D) -> void:
 	if has_landed:
 		return
 	
-	if body.name == "Player":
+	if body.name == "Player" and main_scene.game_active:
 		has_landed = true
 		get_parent().update_score(bonus)
 		queue_free()
@@ -65,6 +80,7 @@ func make_gold_bar() -> void:
 	bonus = 3
 	speed = randf_range(285.0, 315.0)
 	sway_amount = 8
+	is_gold= true
 	
 	$Sprite2D.visible = false
 	

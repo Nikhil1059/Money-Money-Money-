@@ -37,6 +37,19 @@ func _ready() -> void:
 	$GameOverPanel.visible = false
 	$ShopLayer/SettingsPanel.visible = false
 	$ShopLayer/ShopPanel.visible = false
+	$ShopLayer/UpgradeInfoPopup.visible = false
+	var list = $ShopLayer/ShopPanel/CenterContainer/ShopList
+	var info_items = [
+		[list.get_node("SpeedRow/SpeedInfoButton"), "Increases your movement speed by +10% per level."],
+		[list.get_node("MagnetRow/MagnetInfoButton"), "Pulls nearby falling cash and gold bars toward you."],
+		[list.get_node("HeartRow/HeartInfoButton"), "Adds +1 extra starting heart per level (up to 6 total)."]
+	]
+	for item in info_items:
+		var btn: Button = item[0]
+		var desc: String = item[1]
+		btn.mouse_entered.connect(_show_upgrade_info.bind(btn, desc))
+		btn.mouse_exited.connect(_hide_upgrade_info)
+		btn.pressed.connect(_toggle_upgrade_info.bind(btn, desc))
 	$ShopLayer/BankPill/MenuBankHud.visible = true
 	await get_tree().process_frame
 	var title_label = $StartScreen/VBoxContainer/TitleLabel
@@ -319,10 +332,36 @@ func _on_shop_button_pressed() -> void:
 	open_panel_from_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	
 func _on_close_shop_button_pressed() -> void:
+	_hide_upgrade_info()
 	await close_panel_to_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
 	$ShopLayer/BankPill/MenuBankHud.visible = true
+	
+var active_info_btn: Control = null
+
+func _show_upgrade_info(btn:Control, text: String) -> void:
+	active_info_btn = btn
+	var popup = $ShopLayer/UpgradeInfoPopup
+	popup.get_node("InfoLabel").text = text
+	popup.visible = true
+	await get_tree().process_frame
+	var btn_rect = btn.get_global_rect()
+	popup.global_position = Vector2(
+		btn_rect.get_center().x - (popup.size.x / 2.0),
+		btn_rect.position.y - popup.size.y - 8.0
+	)
+	
+func _hide_upgrade_info() -> void:
+	active_info_btn = null
+	$ShopLayer/UpgradeInfoPopup.visible = false
+		
+func _toggle_upgrade_info(btn: Control, text: String) -> void:
+	if $ShopLayer/UpgradeInfoPopup.visible and active_info_btn == btn:
+		_hide_upgrade_info()
+	else:
+		_show_upgrade_info(btn, text)
+
 	
 func _on_buy_speed_button_pressed() -> void:
 	var cost = speed_level * 25

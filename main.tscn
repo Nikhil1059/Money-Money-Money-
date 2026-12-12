@@ -321,6 +321,54 @@ border_width_bottom = 3
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_come4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_facbu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.17254902, 0.19607843, 0.27450982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8e4i"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12156863, 0.14117648, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83137256, 0.5882353, 0.07058824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1qrp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.24313726, 0.2784314, 0.3882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.81960785, 0.36078432, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4bgv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_42a8b"]
@@ -342,7 +390,23 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x24nn"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_facbu"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo1m6"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.105882354, 0.11764706, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62152386, 0.62152386, 0.6215238, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4lmeg"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
@@ -869,6 +933,18 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="SpeedInfoButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=47781019]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.972549, 0.90588236, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_facbu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8e4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b1qrp")
+text = "?"
+
 [node name="SpeedLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow" unique_id=1810089094]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
@@ -902,6 +978,18 @@ text = "$25"
 [node name="MagnetRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=1871250833]
 layout_mode = 2
 
+[node name="MagnetInfoButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=1054096427]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.972549, 0.90588236, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_facbu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8e4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b1qrp")
+text = "?"
+
 [node name="MagnetLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow" unique_id=514128587]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
@@ -933,6 +1021,18 @@ text = "$60"
 
 [node name="HeartRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=2084951254]
 layout_mode = 2
+
+[node name="HeartInfoButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=1775387721]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.972549, 0.90588236, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_facbu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8e4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b1qrp")
+text = "?"
 
 [node name="HeartLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/HeartRow" unique_id=701889142]
 custom_minimum_size = Vector2(250, 0)
@@ -984,6 +1084,21 @@ theme_override_styles/hover = ExtResource("35_facbu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_x24nn")
 text = "BACK"
 
+[node name="UpgradeInfoPopup" type="PanelContainer" parent="ShopLayer" unique_id=1315444560]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uo1m6")
+
+[node name="InfoLabel" type="Label" parent="ShopLayer/UpgradeInfoPopup" unique_id=813059095]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="BankPill" type="PanelContainer" parent="ShopLayer" unique_id=1240602893]
 offset_left = 977.0
 offset_top = 39.0
@@ -992,7 +1107,7 @@ offset_bottom = 113.0
 size_flags_horizontal = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(-50, -12)
-theme_override_styles/panel = SubResource("StyleBoxFlat_facbu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4lmeg")
 
 [node name="MenuBankHud" type="HBoxContainer" parent="ShopLayer/BankPill" unique_id=993999169]
 layout_mode = 2

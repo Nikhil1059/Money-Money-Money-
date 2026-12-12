@@ -26,7 +26,9 @@ var heart_level: int = 0
 
 const SKINS := [
 	{"name": "Default", "suffix": "", "cost": 0},
-	{"name": "Female", "suffix": "_Female", "cost": 200}
+	{"name": "Female", "suffix": "_Female", "cost": 0},
+	{"name": "Robot", "suffix": "_Robot", "cost": 120},
+	{"name": "Zombie", "suffix": "_Zombie", "cost": 210}
 ]
 var unlocked_skins: Array = [0]
 var equipped_skin: int = 0

@@ -12,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://dgnjv8syb2rvh" path="res://Slide&Sprint/character_malePerson_run0.png" id="4_yaehf"]
 [ext_resource type="Texture2D" uid="uid://bgcvw8jancx31" path="res://Female person/PNG/Poses HD/character_femalePerson_behindBack.png" id="5_4w656"]
 [ext_resource type="Texture2D" uid="uid://lwlgjw5yss0y" path="res://Slide&Sprint/character_malePerson_run1.png" id="5_074og"]
+[ext_resource type="Texture2D" uid="uid://csdkcghx6q1ra" path="res://Robot/PNG/Poses HD/character_robot_behindBack.png" id="5_lwnsi"]
 [ext_resource type="Texture2D" uid="uid://d35ci7b8hdbc5" path="res://walk/character_malePerson_walk1.png" id="5_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://q524gsscc22u" path="res://Zombie/PNG/Poses HD/character_zombie_behindBack.png" id="6_41lik"]
 [ext_resource type="Texture2D" uid="uid://bu43aorcqkdv8" path="res://Slide&Sprint/character_malePerson_run2.png" id="6_cegan"]
 [ext_resource type="Texture2D" uid="uid://c5vdutycrsj55" path="res://walk/character_malePerson_walk2.png" id="6_w48qg"]
 [ext_resource type="Texture2D" uid="uid://dcg7v6vgnidyv" path="res://Slide&Sprint/character_malePerson_slide.png" id="7_82xsv"]
@@ -25,20 +27,30 @@
 [ext_resource type="Texture2D" uid="uid://cxykua740btw2" path="res://Female person/PNG/Poses HD/character_femalePerson_fallDown.png" id="9_rnkwl"]
 [ext_resource type="Texture2D" uid="uid://bf41sh3whatwr" path="res://walk/character_malePerson_walk5.png" id="9_yaehf"]
 [ext_resource type="Texture2D" uid="uid://cdckrf6ir0lnj" path="res://walk/character_malePerson_walk6.png" id="10_074og"]
+[ext_resource type="Texture2D" uid="uid://b36buptqons4v" path="res://Robot/PNG/Poses HD/character_robot_duck.png" id="10_jbvwl"]
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
+[ext_resource type="Texture2D" uid="uid://dnb5rwkf76q62" path="res://Zombie/PNG/Poses HD/character_zombie_duck.png" id="11_sn1fb"]
 [ext_resource type="Texture2D" uid="uid://dad5xbna0smpb" path="res://Female person/PNG/Poses HD/character_femalePerson_idle.png" id="11_vke2r"]
 [ext_resource type="Texture2D" uid="uid://c4kff6q7ueltu" path="res://Female person/PNG/Poses HD/character_femalePerson_fall.png" id="14_e71vb"]
 [ext_resource type="Texture2D" uid="uid://7vn66viqpnpr" path="res://Female person/PNG/Poses HD/character_femalePerson_jump.png" id="14_uit24"]
+[ext_resource type="Texture2D" uid="uid://blh3b2kk80s4s" path="res://Robot/PNG/Poses HD/character_robot_fallDown.png" id="14_yvsr8"]
+[ext_resource type="Texture2D" uid="uid://biy75pjeolm15" path="res://Zombie/PNG/Poses HD/character_zombie_fallDown.png" id="15_vieuh"]
 [ext_resource type="Texture2D" uid="uid://c50bwtxo50srm" path="res://Female person/PNG/Poses HD/character_femalePerson_run0.png" id="18_ruth0"]
+[ext_resource type="Texture2D" uid="uid://bk44k7bwec5qo" path="res://Robot/PNG/Poses HD/character_robot_idle.png" id="18_yjja3"]
+[ext_resource type="Texture2D" uid="uid://hcobxmbjp0vx" path="res://Zombie/PNG/Poses HD/character_zombie_idle.png" id="19_l0gw7"]
 [ext_resource type="Texture2D" uid="uid://cwe5qwqvr7lbh" path="res://Female person/PNG/Poses HD/character_femalePerson_run1.png" id="19_rm4vd"]
 [ext_resource type="Texture2D" uid="uid://b0cd5yt8d0v3f" path="res://Female person/PNG/Poses HD/character_femalePerson_run2.png" id="20_pjyto"]
 [ext_resource type="Texture2D" uid="uid://cfvd5wxavo5pm" path="res://Female person/PNG/Poses HD/character_femalePerson_slide.png" id="22_sm6fg"]
 [ext_resource type="Texture2D" uid="uid://prcxwmb83qfv" path="res://addons/godot-git-plugin/genericItem_color_157.png" id="23_d13ii"]
+[ext_resource type="Texture2D" uid="uid://v4mb4calfhsy" path="res://Robot/PNG/Poses HD/character_robot_fall.png" id="23_inymm"]
 [ext_resource type="Texture2D" uid="uid://b3230u1gakgdy" path="res://Female person/PNG/Poses HD/character_femalePerson_side.png" id="24_b17eg"]
+[ext_resource type="Texture2D" uid="uid://clj7ore1xbddm" path="res://Zombie/PNG/Poses HD/character_zombie_fall.png" id="24_jcxqu"]
 [ext_resource type="Texture2D" uid="uid://bqbr6rdxt6htg" path="res://genericItem_color_158.png" id="25_facbu"]
+[ext_resource type="Texture2D" uid="uid://lm5tqxkrlyqu" path="res://Robot/PNG/Poses HD/character_robot_jump.png" id="26_0arob"]
 [ext_resource type="Material" uid="uid://cvylplsr6rack" path="res://cashBorder.tres" id="26_a6jrf"]
 [ext_resource type="Texture2D" uid="uid://b0ergme20d4tp" path="res://walk/background/Assets/platformPack_item017.png" id="26_lswn8"]
 [ext_resource type="Texture2D" uid="uid://cml8f3s8ekynx" path="res://UI/shoppingCart.png" id="26_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://dwk5n6f43r3j8" path="res://Zombie/PNG/Poses HD/character_zombie_jump.png" id="27_dij0e"]
 [ext_resource type="Texture2D" uid="uid://bdf2703x113kn" path="res://UI/gear.png" id="27_qsp4k"]
 [ext_resource type="StyleBox" uid="uid://djj47jq71chtg" path="res://Shop_button_normal.tres" id="31_4k2k6"]
 [ext_resource type="StyleBox" uid="uid://b8c568wvweepm" path="res://Shop_buttonpressed.tres" id="32_0rl1p"]
@@ -46,16 +58,42 @@
 [ext_resource type="Texture2D" uid="uid://dbdw2uwghugdr" path="res://Female person/PNG/Poses HD/character_femalePerson_walk0.png" id="33_ntx8l"]
 [ext_resource type="StyleBox" uid="uid://jm3d5fb8ynyx" path="res://Shop_button_hover.tres" id="33_ok6jj"]
 [ext_resource type="StyleBox" uid="uid://dk2l4y2384i4i" path="res://Shop_button_disabled.tres" id="34_facbu"]
+[ext_resource type="Texture2D" uid="uid://bkgsl1lt88uv0" path="res://Robot/PNG/Poses HD/character_robot_run0.png" id="34_k1udn"]
 [ext_resource type="StyleBox" uid="uid://dlvjx1n1cor3h" path="res://CloseButtonPress.tres" id="34_ok6jj"]
 [ext_resource type="Texture2D" uid="uid://c3ximaqmyi3wp" path="res://Female person/PNG/Poses HD/character_femalePerson_walk1.png" id="34_uatky"]
 [ext_resource type="StyleBox" uid="uid://bk1w4ops2wv00" path="res://CloseButtonovee.tres" id="35_facbu"]
 [ext_resource type="Texture2D" uid="uid://c20d0yf1nogyo" path="res://Female person/PNG/Poses HD/character_femalePerson_walk2.png" id="35_rqtf5"]
+[ext_resource type="Texture2D" uid="uid://crhgfnya3nkxl" path="res://Robot/PNG/Poses HD/character_robot_run1.png" id="35_wat4s"]
 [ext_resource type="Texture2D" uid="uid://diir13ax1qnq3" path="res://Female person/PNG/Poses HD/character_femalePerson_walk3.png" id="36_1vm84"]
 [ext_resource type="StyleBox" uid="uid://cuigenxj8ehmv" path="res://closebuttnnormal.tres" id="36_ok6jj"]
+[ext_resource type="Texture2D" uid="uid://cdf4vx3ks8u8u" path="res://Robot/PNG/Poses HD/character_robot_run2.png" id="36_ywjan"]
+[ext_resource type="Texture2D" uid="uid://dxuuxcf1hdsy2" path="res://Zombie/PNG/Poses HD/character_zombie_run0.png" id="37_m74q3"]
 [ext_resource type="Texture2D" uid="uid://b4pxjy2ts1lmf" path="res://Female person/PNG/Poses HD/character_femalePerson_walk4.png" id="37_wu3dr"]
 [ext_resource type="Texture2D" uid="uid://ca2whj3yesluv" path="res://Female person/PNG/Poses HD/character_femalePerson_walk5.png" id="38_cyx1q"]
+[ext_resource type="Texture2D" uid="uid://2ffymbsmwikt" path="res://Zombie/PNG/Poses HD/character_zombie_run1.png" id="38_tko6h"]
 [ext_resource type="Texture2D" uid="uid://fo2011k8jj51" path="res://Female person/PNG/Poses HD/character_femalePerson_walk6.png" id="39_0dhbp"]
+[ext_resource type="Texture2D" uid="uid://bdpjkw65bnvrx" path="res://Zombie/PNG/Poses HD/character_zombie_run2.png" id="39_am8a1"]
 [ext_resource type="Texture2D" uid="uid://ycau77f5anhf" path="res://Female person/PNG/Poses HD/character_femalePerson_walk7.png" id="40_jx0wj"]
+[ext_resource type="Texture2D" uid="uid://bnoi5kbsrg1d6" path="res://Robot/PNG/Poses HD/character_robot_slide.png" id="42_8dc3g"]
+[ext_resource type="Texture2D" uid="uid://dkjiwe3ta0b8y" path="res://Zombie/PNG/Poses HD/character_zombie_slide.png" id="43_htgcl"]
+[ext_resource type="Texture2D" uid="uid://xbgxav1gja5w" path="res://Robot/PNG/Poses HD/character_robot_side.png" id="46_smeu8"]
+[ext_resource type="Texture2D" uid="uid://dqvjgd3ycc643" path="res://Zombie/PNG/Poses HD/character_zombie_side.png" id="47_f3y11"]
+[ext_resource type="Texture2D" uid="uid://bq06qvqfxnl2c" path="res://Robot/PNG/Poses HD/character_robot_walk0.png" id="64_cpm2s"]
+[ext_resource type="Texture2D" uid="uid://bedh7fysg1nev" path="res://Robot/PNG/Poses HD/character_robot_walk1.png" id="65_u81y6"]
+[ext_resource type="Texture2D" uid="uid://biqqoyry2ru85" path="res://Robot/PNG/Poses HD/character_robot_walk2.png" id="66_rt5wr"]
+[ext_resource type="Texture2D" uid="uid://cfbniadhkwgnl" path="res://Robot/PNG/Poses HD/character_robot_walk3.png" id="67_mnw77"]
+[ext_resource type="Texture2D" uid="uid://clmn3xr6jea7q" path="res://Robot/PNG/Poses HD/character_robot_walk4.png" id="68_vjgyh"]
+[ext_resource type="Texture2D" uid="uid://cgbbf172dyyrd" path="res://Robot/PNG/Poses HD/character_robot_walk5.png" id="69_d5iia"]
+[ext_resource type="Texture2D" uid="uid://brpo7c5gum1cw" path="res://Robot/PNG/Poses HD/character_robot_walk6.png" id="70_asu84"]
+[ext_resource type="Texture2D" uid="uid://cy76nj6jdbohj" path="res://Robot/PNG/Poses HD/character_robot_walk7.png" id="71_qwt6e"]
+[ext_resource type="Texture2D" uid="uid://bwix4l64pwo7d" path="res://Zombie/PNG/Poses HD/character_zombie_walk0.png" id="72_off2o"]
+[ext_resource type="Texture2D" uid="uid://chbg1ji64m3wa" path="res://Zombie/PNG/Poses HD/character_zombie_walk1.png" id="73_tttfs"]
+[ext_resource type="Texture2D" uid="uid://bs0rh3yuiqc60" path="res://Zombie/PNG/Poses HD/character_zombie_walk2.png" id="74_1iygd"]
+[ext_resource type="Texture2D" uid="uid://c6uemo534pa0q" path="res://Zombie/PNG/Poses HD/character_zombie_walk3.png" id="75_g5xqc"]
+[ext_resource type="Texture2D" uid="uid://bw3mfja1tp8ou" path="res://Zombie/PNG/Poses HD/character_zombie_walk4.png" id="76_s4o1y"]
+[ext_resource type="Texture2D" uid="uid://cxuwmejia4g8o" path="res://Zombie/PNG/Poses HD/character_zombie_walk5.png" id="77_7mmqq"]
+[ext_resource type="Texture2D" uid="uid://bqt20dqhw5cm4" path="res://Zombie/PNG/Poses HD/character_zombie_walk6.png" id="78_3exxq"]
+[ext_resource type="Texture2D" uid="uid://yj2hjlw5o74k" path="res://Zombie/PNG/Poses HD/character_zombie_walk7.png" id="79_5aa3q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h03t6"]
 size = Vector2(67, 94)
@@ -68,6 +106,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Confused",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_lwnsi")
+}],
+"loop": 1,
+"name": &"Confused_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_41lik")
+}],
+"loop": 1,
+"name": &"Confused_Zombie",
 "speed": 5.0
 }, {
 "frames": [{
@@ -96,6 +150,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("10_jbvwl")
+}],
+"loop": 1,
+"name": &"Duck_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_sn1fb")
+}],
+"loop": 1,
+"name": &"Duck_Zombie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("3_074og")
 }],
 "loop": 1,
@@ -112,6 +182,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("14_yvsr8")
+}],
+"loop": 1,
+"name": &"Fall_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_vieuh")
+}],
+"loop": 1,
+"name": &"Fall_Zombie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("1_ig7tw")
 }],
 "loop": 1,
@@ -124,6 +210,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle_Female",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_yjja3")
+}],
+"loop": 1,
+"name": &"Idle_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_l0gw7")
+}],
+"loop": 1,
+"name": &"Idle_Zombie",
 "speed": 5.0
 }, {
 "frames": [{
@@ -152,10 +254,42 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("23_inymm")
+}],
+"loop": 1,
+"name": &"JumpFall_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_jcxqu")
+}],
+"loop": 1,
+"name": &"JumpFall_Zombie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("14_uit24")
 }],
 "loop": 1,
 "name": &"Jump_Female",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_0arob")
+}],
+"loop": 1,
+"name": &"Jump_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_dij0e")
+}],
+"loop": 1,
+"name": &"Jump_Zombie",
 "speed": 5.0
 }, {
 "frames": [{
@@ -188,6 +322,34 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("34_k1udn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_wat4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ywjan")
+}],
+"loop": 1,
+"name": &"Run_Robot",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_m74q3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_tko6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_am8a1")
+}],
+"loop": 1,
+"name": &"Run_Zombie",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("7_82xsv")
 }],
 "loop": 1,
@@ -204,6 +366,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("42_8dc3g")
+}],
+"loop": 1,
+"name": &"Slide_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_htgcl")
+}],
+"loop": 1,
+"name": &"Slide_Zombie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("8_getpj")
 }],
 "loop": 1,
@@ -216,6 +394,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Turn_Female",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_smeu8")
+}],
+"loop": 1,
+"name": &"Turn_Robot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47_f3y11")
+}],
+"loop": 1,
+"name": &"Turn_Zombie",
 "speed": 5.0
 }, {
 "frames": [{
@@ -274,6 +468,64 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Walk_Female",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_cpm2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_u81y6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_rt5wr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_mnw77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_vjgyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_d5iia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_asu84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_qwt6e")
+}],
+"loop": 1,
+"name": &"Walk_Robot",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("72_off2o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_tttfs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_1iygd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_g5xqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_s4o1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_7mmqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_3exxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_5aa3q")
+}],
+"loop": 1,
+"name": &"Walk_Zombie",
 "speed": 12.0
 }]
 
@@ -409,36 +661,53 @@ shader = SubResource("Shader_kq58d")
 shader_parameter/blur_amount = 2.800000133
 shader_parameter/tint_color = Color(0.050980393, 0.07058824, 0.101960786, 0.4509804)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lwnsi"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14117648, 0.16078432, 0.21176471, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24313726, 0.27450982, 0.34901962, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41lik"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12156863, 0.65882355, 0.33333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20784314, 0.83137256, 0.44705883, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dcw6"]
-bg_color = Color(0.14901961, 0.16862746, 0.20392157, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.078431375, 0.09019608, 0.11372549, 1)
-corner_radius_top_left = 19
-corner_radius_top_right = 19
-corner_radius_bottom_right = 19
-corner_radius_bottom_left = 19
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpo01"]
-bg_color = Color(0.2, 0.22745098, 0.27450982, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.105882354, 0.12156863, 0.14901961, 1)
-corner_radius_top_left = 19
-corner_radius_top_right = 19
-corner_radius_bottom_right = 19
-corner_radius_bottom_left = 19
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lj34"]
-bg_color = Color(0.13333334, 0.77254903, 0.36862746, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.18039216, 0.20784314, 0.27450982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3529412, 0.39607844, 0.5019608, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_joxfk"]
 
@@ -577,7 +846,7 @@ shape = SubResource("RectangleShape2D_h03t6")
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_kkkcx")
-animation = &"Confused"
+animation = &"Fall"
 
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
@@ -988,15 +1257,15 @@ vertical_alignment = 1
 
 [node name="MuteToggleButton" type="Button" parent="ShopLayer/SettingsPanel/MarginContainer/VBoxContainer/MuteRow" unique_id=1389679434]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(84, 38)
+custom_minimum_size = Vector2(80, 38)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.81960785, 0.8352941, 0.85882354, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0.73333335, 0)
 theme_override_constants/outline_size = 1
-theme_override_styles/normal = SubResource("StyleBoxFlat_8dcw6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_jpo01")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1lj34")
+theme_override_styles/normal = SubResource("StyleBoxFlat_lwnsi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_41lik")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8dcw6")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_joxfk")
 toggle_mode = true
 text = "OFF"
@@ -1370,6 +1639,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="StartScreen/CornerButtons/ShopButton" to="." method="_on_shop_button_pressed"]
 [connection signal="pressed" from="StartScreen/CornerButtons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="toggled" from="ShopLayer/SettingsPanel/MarginContainer/VBoxContainer/MuteRow/MuteToggleButton" to="." method="_on_mute_toggle_button_toggled"]
 [connection signal="pressed" from="ShopLayer/SettingsPanel/MarginContainer/VBoxContainer/CloseSettingsButton" to="." method="_on_close_settings_button_pressed"]
 [connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/SpeedRow/BuySpeedButton" to="." method="_on_buy_speed_button_pressed"]
 [connection signal="pressed" from="ShopLayer/ShopPanel/CenterContainer/ShopList/MagnetRow/BuyMagnetButton" to="." method="_on_buy_magnet_button_pressed"]

@@ -77,7 +77,7 @@ func _on_body_entered(body: Node2D) -> void:
 		var tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 0.2)
 		tween.tween_callback(queue_free)
-		
+		#making the gold bar
 func make_gold_bar() -> void:
 	bonus = 3
 	speed = randf_range(285.0, 315.0)

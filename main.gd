@@ -8,7 +8,7 @@ var last_spawn_x: float = 576.0
 var rush_timer: float = 10.0
 var intro_bill_timer: float = 0.0
 
-var tex_heart_sheet = preload("res://addons/godot-git-plugin/WH0Mou.png")
+var tex_heart_sheet = preload("res://UI/WH0Mou.png")
 var tex_heart_full:= AtlasTexture.new()
 var tex_heart_empty:= AtlasTexture.new()
 var hearts: int = 3
@@ -37,7 +37,7 @@ func _ready() -> void:
 	$GameOverPanel.visible = false
 	$ShopLayer/SettingsPanel.visible = false
 	$ShopLayer/ShopPanel.visible = false
-	$StartScreen/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill/MenuBankHud.visible = true
 	await get_tree().process_frame
 	var title_label = $StartScreen/VBoxContainer/TitleLabel
 	title_label.pivot_offset = title_label.size / 2.0
@@ -140,7 +140,7 @@ func _on_start_button_pressed() ->void:
 	$Player.visible = true
 	$StartScreen.visible = false
 	$Player.has_started = true
-	$StartScreen/BankPill/MenuBankHud.visible = false
+	$ShopLayer/BankPill/MenuBankHud.visible = false
 	
 func lose_heart() -> void:
 		if not game_active or hearts <= 0:
@@ -186,7 +186,7 @@ func _on_menu_button_pressed() -> void:
 	$Player.is_landing = false
 	$Player.position = Vector2(576, -60)
 	$StartScreen.visible = true
-	$StartScreen/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill/MenuBankHud.visible = true
 	
 func spawn_thief() -> void:
 	print("spawning thif")
@@ -296,19 +296,19 @@ func close_panel_to_button(panel: Control, btn: Control) -> void:
 func _on_settings_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
-	$StartScreen/BankPill/MenuBankHud.visible = false
+	$ShopLayer/BankPill/MenuBankHud.visible = false
 	open_panel_from_button($ShopLayer/SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	
 func _on_close_settings_button_pressed() -> void:
 	await close_panel_to_button($ShopLayer/	SettingsPanel, $StartScreen/CornerButtons/SettingsButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
-	$StartScreen/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill/MenuBankHud.visible = true
 	
 func _on_shop_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
-	$StartScreen/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill/MenuBankHud.visible = true
 	update_shop_ui()
 	open_panel_from_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	
@@ -316,7 +316,7 @@ func _on_close_shop_button_pressed() -> void:
 	await close_panel_to_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	$StartScreen/VBoxContainer.visible = true
 	$StartScreen/CornerButtons.visible = true
-	$StartScreen/BankPill/MenuBankHud.visible = true
+	$ShopLayer/BankPill/MenuBankHud.visible = true
 	
 func _on_buy_speed_button_pressed() -> void:
 	var cost = speed_level * 25

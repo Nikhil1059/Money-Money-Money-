@@ -24,6 +24,14 @@ var speed_level: int = 1
 var magnet_level: int = 0
 var heart_level: int = 0
 
+const SKINS := [
+	{"name": "Default", "suffix": "", "cost": 0},
+	{"name": "Female", "suffix": "_Female", "cost": 200}
+]
+var unlocked_skins: Array = [0]
+var equipped_skin: int = 0
+var viewed_skin: int = 0
+
 
 func _ready() -> void:
 	$MoneyHUD/WalletMargin/WalletIcon.pivot_offset = $MoneyHUD/WalletMargin/WalletIcon.size / 2.0
@@ -50,6 +58,12 @@ func _ready() -> void:
 		btn.mouse_entered.connect(_show_upgrade_info.bind(btn, desc))
 		btn.mouse_exited.connect(_hide_upgrade_info)
 		btn.pressed.connect(_toggle_upgrade_info.bind(btn, desc))
+		
+	var skin_row = list.get_node("SkinRow")
+	skin_row.get_node("PrevSkinBtn").pressed.connect(_on_prev_skin_pressed)
+	skin_row.get_node("NextSkinBtn").pressed.connect(_on_next_skin_pressed)
+	skin_row.get_node("SkinActionBtn").pressed.connect(_on_skin_action_pressed)
+	
 	$ShopLayer/BankPill/MenuBankHud.visible = true
 	await get_tree().process_frame
 	var title_label = $StartScreen/VBoxContainer/TitleLabel
@@ -269,6 +283,8 @@ func save_game() -> void:
 	cfg.set_value("upgrades", "speed_level", speed_level)
 	cfg.set_value("upgrades", "magnet_level", magnet_level)
 	cfg.set_value("upgrades", "heart_level", heart_level)
+	cfg.set_value("skins", "unlocked_skins", unlocked_skins)
+	cfg.set_value("skins", "equipped_skin", equipped_skin)
 	cfg.save(SAVE_PATH)
 	
 func load_game() -> void:
@@ -278,10 +294,14 @@ func load_game() -> void:
 		speed_level = cfg.get_value("upgrades", "speed_level", 1)
 		magnet_level = cfg.get_value("upgrades", "magnet_level", 0)
 		heart_level = cfg.get_value("upgrades", "heart_level", 0)
+		unlocked_skins = cfg.get_value("skins","unlocked_skins", [0])
+		equipped_skin = cfg.get_value("skins", "equipped_skin", 0)
+		
 	if debug_start_money > 0:
 		bank_money = debug_start_money
+	viewed_skin = equipped_skin
+	$Player.set_skin_suffix(SKINS[equipped_skin]["suffix"])
 	update_shop_ui()
-	
 func format_money(amount: int) -> String:
 	if amount >= 1000:
 		var k_val = snapped(amount / 1000.0, 0.1)
@@ -301,7 +321,6 @@ func update_shop_ui() -> void:
 	list.get_node("SpeedRow/SpeedLabel").text = "Move Speed (Lv. " + str(speed_level) + ")"
 	list.get_node("SpeedRow/BuySpeedButton").text = "MAX" if speed_level >= 5 else "$" + str(speed_cost)
 	list.get_node("SpeedRow/BuySpeedButton").disabled = speed_level >= 5 or bank_money < speed_cost
-	
 	list.get_node("MagnetRow/MagnetLabel").text = "Coin Magnet (Lv. " + str(magnet_level) + ")"
 	list.get_node("MagnetRow/BuyMagnetButton").text ="MAX" if magnet_level >= 5 else "$" + str(magnet_cost)
 	list.get_node("MagnetRow/BuyMagnetButton").disabled = magnet_level >= 5 or bank_money < magnet_cost
@@ -309,6 +328,27 @@ func update_shop_ui() -> void:
 	list.get_node("HeartRow/HeartLabel").text = "Extra Heart (Lv. " + str(heart_level) + ")"
 	list.get_node("HeartRow/BuyHeartButton").text = "MAX" if heart_level >= 3 else "$" + str(heart_cost)
 	list.get_node("HeartRow/BuyHeartButton").disabled = heart_level >= 3 or bank_money < heart_cost
+	
+	var skin_row = list.get_node("SkinRow")
+	var skin_data = SKINS[viewed_skin]
+	skin_row.get_node("SkinNameLabel").text = skin_data["name"]
+	
+	var frames: SpriteFrames = $Player/AnimatedSprite2D.sprite_frames
+	var anim_name = "Idle" + skin_data["suffix"]
+	if frames and frames.has_animation(anim_name):
+		skin_row.get_node("PreviewSlot/SkinPreview").texture = frames.get_frame_texture(anim_name, 0)
+		
+	var action_btn = skin_row.get_node("SkinActionBtn")
+	if viewed_skin == equipped_skin:
+		action_btn.text = "EQUIPPED"
+		action_btn.disabled = true
+	elif viewed_skin in unlocked_skins:
+			action_btn.text = "EQUIP"
+			action_btn.disabled = false
+	else:
+			action_btn.text = "$" + str(skin_data["cost"])
+			action_btn.disabled = bank_money < skin_data["cost"]
+				
 
 func open_panel_from_button(panel:Control, btn: Control) -> void:
 	panel.visible = true
@@ -354,6 +394,7 @@ func _on_shop_button_pressed() -> void:
 	$StartScreen/VBoxContainer.visible = false
 	$StartScreen/CornerButtons.visible = false
 	$ShopLayer/BankPill/MenuBankHud.visible = true
+	viewed_skin = equipped_skin
 	update_shop_ui()
 	open_panel_from_button($ShopLayer/ShopPanel, $StartScreen/CornerButtons/ShopButton)
 	
@@ -410,6 +451,30 @@ func _on_buy_heart_button_pressed() -> void:
 		bank_money -= cost
 		heart_level += 1
 		save_game()	
+		update_shop_ui()
+		
+func _on_prev_skin_pressed() -> void:
+	viewed_skin = wrapi(viewed_skin - 1, 0, SKINS.size())
+	update_shop_ui()
+	
+func _on_next_skin_pressed() -> void:
+	viewed_skin = wrapi(viewed_skin + 1, 0, SKINS.size())
+	update_shop_ui()
+	
+	
+func _on_skin_action_pressed() -> void:
+	var skin_data = SKINS[viewed_skin]
+	if viewed_skin in unlocked_skins:
+		equipped_skin = viewed_skin
+		$Player.set_skin_suffix(skin_data["suffix"])
+		save_game()
+		update_shop_ui()
+	elif bank_money >= skin_data["cost"]:
+		bank_money -= skin_data["cost"]
+		unlocked_skins.append(viewed_skin)
+		equipped_skin = viewed_skin
+		$Player.set_skin_suffix(skin_data["suffix"])
+		save_game()
 		update_shop_ui()
 		
 func _on_mute_toggle_button_toggled(toggled_on: bool) -> void:

@@ -31,7 +31,7 @@ var skin_suffix: String = ""
 
 func set_skin_suffix(new_suffix: String) -> void:
 	skin_suffix = new_suffix
-	$AnimatedSprite2D.play("idle" + skin_suffix)
+	$AnimatedSprite2D.play("Idle" + skin_suffix)
 
 func _physics_process(delta: float) -> void:
 	if not has_started:
@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y += GRAVITY * delta
 	if is_intro:
 		if is_on_floor():
-			anim.play("Duck")
+			anim.play("Duck" + skin_suffix)
 			velocity.x = 0
 			move_and_slide()
 			if not is_landing:
@@ -52,20 +52,20 @@ func _physics_process(delta: float) -> void:
 				is_intro = false
 				get_parent().start_game()
 		else:
-			anim.play("Fall")
+			anim.play("Fall" + skin_suffix)
 			move_and_slide()
 		return
 	if game_over:
 		if not is_on_floor():
 			velocity.x = move_toward(velocity.x, 0, WALK_SPEED * delta * 3.0)
 			if velocity.y < 0:
-				anim.play("Jump")
+				anim.play("Jump" + skin_suffix)
 			else:
-				anim.play("JumpFall")
+				anim.play("JumpFall" + skin_suffix)
 			move_and_slide()
 			return
 		velocity.x = 0
-		anim.play("Confused") 
+		anim.play("Confused" + skin_suffix) 
 		return
 	if cooldown_timer > 0.0:
 			cooldown_timer -= delta
@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 		slide_timer -= delta
 		var progress = 1.0 - (slide_timer / SLIDE_DURATION)
 		velocity.x = lerp(SLIDE_SPEED, WALK_SPEED * 0.5, progress) * slide_direction
-		anim.play("Slide")
+		anim.play("Slide" + skin_suffix)
 		
 		if slide_timer <= 0.0:
 			is_sliding = false
@@ -122,19 +122,19 @@ func _physics_process(delta: float) -> void:
 			
 		if not is_on_floor():
 			if velocity.y < 0:
-				anim.play("Jump")
+				anim.play("Jump" + skin_suffix)
 			else:
-				anim.play("JumpFall")
+				anim.play("JumpFall" + skin_suffix)
 		elif direction != 0:
-				if turn_timer > 0.0 and anim.sprite_frames.has_animation("Turn"):
-					anim.play("Turn")
+				if turn_timer > 0.0 and anim.sprite_frames.has_animation("Turn" + skin_suffix):
+					anim.play("Turn" + skin_suffix)
 				elif is_running:
-					anim.play("Run")
+					anim.play("Run" + skin_suffix)
 				else:
-					anim.play("Walk")
+					anim.play("Walk" + skin_suffix)
 		else:
 			velocity.x = move_toward(velocity.x, 0, target_speed)
-			anim.play("Idle")
+			anim.play("Idle" + skin_suffix)
 		
 	move_and_slide()
 	  

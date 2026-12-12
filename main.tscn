@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://cdckrf6ir0lnj" path="res://walk/character_malePerson_walk6.png" id="10_074og"]
 [ext_resource type="Texture2D" uid="uid://blr83b4lwumdk" path="res://walk/character_malePerson_walk7.png" id="11_cegan"]
 [ext_resource type="Texture2D" uid="uid://dad5xbna0smpb" path="res://Female person/PNG/Poses HD/character_femalePerson_idle.png" id="11_vke2r"]
+[ext_resource type="Texture2D" uid="uid://c4kff6q7ueltu" path="res://Female person/PNG/Poses HD/character_femalePerson_fall.png" id="14_e71vb"]
 [ext_resource type="Texture2D" uid="uid://7vn66viqpnpr" path="res://Female person/PNG/Poses HD/character_femalePerson_jump.png" id="14_uit24"]
 [ext_resource type="Texture2D" uid="uid://c50bwtxo50srm" path="res://Female person/PNG/Poses HD/character_femalePerson_run0.png" id="18_ruth0"]
 [ext_resource type="Texture2D" uid="uid://cwe5qwqvr7lbh" path="res://Female person/PNG/Poses HD/character_femalePerson_run1.png" id="19_rm4vd"]
@@ -143,6 +144,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("14_e71vb")
+}],
+"loop": 1,
+"name": &"JumpFall_Female",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("14_uit24")
 }],
 "loop": 1,
@@ -175,7 +184,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Run_Female",
-"speed": 5.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -191,7 +200,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Slide_Female",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -265,7 +274,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Walk_Female",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_opw8w"]
@@ -568,7 +577,7 @@ shape = SubResource("RectangleShape2D_h03t6")
 position = Vector2(337, 498)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_kkkcx")
-animation = &"Walk_Female"
+animation = &"Confused"
 
 [node name="Timer" type="Timer" parent="." unique_id=1334073447]
 wait_time = 1.4
@@ -1184,6 +1193,105 @@ text = "$100"
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
+[node name="SkinsDivider" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=604107631]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LeftLine" type="HSeparator" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinsDivider" unique_id=1561052905]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SectionLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinsDivider" unique_id=718637410]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.36078432, 1)
+text = "CHARACTERS"
+
+[node name="RightLine" type="HSeparator" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinsDivider" unique_id=450557313]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SkinRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=1613760538]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrevSkinBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=1474409966]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
+theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
+theme_override_styles/pressed = ExtResource("32_0rl1p")
+theme_override_styles/hover = ExtResource("33_ok6jj")
+theme_override_styles/disabled = ExtResource("34_facbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
+text = "<"
+
+[node name="PreviewSlot" type="Control" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=599273339]
+custom_minimum_size = Vector2(85, 105)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="SkinPreview" type="TextureRect" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow/PreviewSlot" unique_id=558172794]
+texture_filter = 1
+custom_minimum_size = Vector2(120, 135)
+layout_mode = 1
+offset_left = -18.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = 99.0
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkinNameLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=2115570390]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Default"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkinActionBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=905246712]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
+theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
+theme_override_styles/pressed = ExtResource("32_0rl1p")
+theme_override_styles/hover = ExtResource("33_ok6jj")
+theme_override_styles/disabled = ExtResource("34_facbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
+text = "EQUIPPED"
+
+[node name="NextSkinBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=2140780952]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
+theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
+theme_override_styles/pressed = ExtResource("32_0rl1p")
+theme_override_styles/hover = ExtResource("33_ok6jj")
+theme_override_styles/disabled = ExtResource("34_facbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
+text = ">"
+
 [node name="CloseShopButton" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=633672612]
 custom_minimum_size = Vector2(136, 42)
 layout_mode = 2
@@ -1200,71 +1308,6 @@ theme_override_styles/pressed = ExtResource("34_ok6jj")
 theme_override_styles/hover = ExtResource("35_facbu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_x24nn")
 text = "BACK"
-
-[node name="SkinRow" type="HBoxContainer" parent="ShopLayer/ShopPanel/CenterContainer/ShopList" unique_id=1613760538]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="PrevSkinBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=1474409966]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
-theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
-theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
-theme_override_styles/pressed = ExtResource("32_0rl1p")
-theme_override_styles/hover = ExtResource("33_ok6jj")
-theme_override_styles/disabled = ExtResource("34_facbu")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
-text = "<"
-
-[node name="SkinPreview" type="TextureRect" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=558172794]
-texture_filter = 1
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SkinNameLabel" type="Label" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=2115570390]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Default"
-vertical_alignment = 1
-
-[node name="SkinActionBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=905246712]
-custom_minimum_size = Vector2(95, 34)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
-theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
-theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
-theme_override_styles/pressed = ExtResource("32_0rl1p")
-theme_override_styles/hover = ExtResource("33_ok6jj")
-theme_override_styles/disabled = ExtResource("34_facbu")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
-text = "EQUIPPED"
-
-[node name="NextSkinBtn" type="Button" parent="ShopLayer/ShopPanel/CenterContainer/ShopList/SkinRow" unique_id=2140780952]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_pressed_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
-theme_override_colors/font_disabled_color = Color(0.41960785, 0.44705883, 0.5019608, 1)
-theme_override_colors/font_outline_color = Color(0.019607844, 0.18039216, 0.08627451, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_0rl1p")
-theme_override_styles/pressed = ExtResource("32_0rl1p")
-theme_override_styles/hover = ExtResource("33_ok6jj")
-theme_override_styles/disabled = ExtResource("34_facbu")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_b1qrp")
-text = ">"
 
 [node name="UpgradeInfoPopup" type="PanelContainer" parent="ShopLayer" unique_id=1315444560]
 visible = false
